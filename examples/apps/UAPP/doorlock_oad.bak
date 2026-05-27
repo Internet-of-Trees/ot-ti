@@ -1,0 +1,175 @@
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --board "/ti/boards/CC1352R1_LAUNCHXL" --rtos "tirtos7" --product "simplelink_cc13xx_cc26xx_sdk@7.10.00.98"
+ * @versions {"tool":"1.15.0+2826"}
+ */
+const BOOSTXL_SHARP128 = scripting.addHardware("/ti/boards/boosterpacks/BOOSTXL-SHARP128");
+
+/**
+ * Import the modules used in this configuration.
+ */
+const CCFG        = scripting.addModule("/ti/devices/CCFG");
+const rfdesign    = scripting.addModule("/ti/devices/radioconfig/rfdesign");
+const Display     = scripting.addModule("/ti/display/Display");
+const Display1    = Display.addInstance();
+const AESECB      = scripting.addModule("/ti/drivers/AESECB");
+const AESECB1     = AESECB.addInstance();
+const DMA         = scripting.addModule("/ti/drivers/DMA");
+const ECDH        = scripting.addModule("/ti/drivers/ECDH");
+const ECDH1       = ECDH.addInstance();
+const ECDSA       = scripting.addModule("/ti/drivers/ECDSA");
+const ECDSA1      = ECDSA.addInstance();
+const ECJPAKE     = scripting.addModule("/ti/drivers/ECJPAKE");
+const ECJPAKE1    = ECJPAKE.addInstance();
+const NVS         = scripting.addModule("/ti/drivers/NVS");
+const NVS1        = NVS.addInstance();
+const Power       = scripting.addModule("/ti/drivers/Power");
+const RF          = scripting.addModule("/ti/drivers/RF");
+const SHA2        = scripting.addModule("/ti/drivers/SHA2");
+const SHA21       = SHA2.addInstance();
+const TRNG        = scripting.addModule("/ti/drivers/TRNG");
+const TRNG1       = TRNG.addInstance();
+const Watchdog    = scripting.addModule("/ti/drivers/Watchdog");
+const Watchdog1   = Watchdog.addInstance();
+const Button      = scripting.addModule("/ti/drivers/apps/Button");
+const Button1     = Button.addInstance();
+const Button2     = Button.addInstance();
+const LED         = scripting.addModule("/ti/drivers/apps/LED");
+const LED1        = LED.addInstance();
+const LED2        = LED.addInstance();
+const Settings    = scripting.addModule("/ti/posix/tirtos/Settings");
+const BIOS        = scripting.addModule("/ti/sysbios/BIOS");
+const Event       = scripting.addModule("/ti/sysbios/knl/Event");
+const Idle        = scripting.addModule("/ti/sysbios/knl/Idle", {}, false);
+const Idle2       = Idle.addInstance();
+const Mailbox     = scripting.addModule("/ti/sysbios/knl/Mailbox");
+const Error       = scripting.addModule("/ti/sysbios/runtime/Error");
+const SysCallback = scripting.addModule("/ti/sysbios/runtime/SysCallback");
+const Timestamp   = scripting.addModule("/ti/sysbios/runtime/Timestamp");
+const thread      = scripting.addModule("/ti/thread/thread");
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+CCFG.enableCodeGeneration = false;
+
+Display1.$name                             = "CONFIG_DISPLAY";
+Display1.uartBufferSize                    = 128;
+Display1.$hardware                         = system.deviceData.board.components.XDS110UART;
+Display1.uart.$name                        = "CONFIG_DISPLAY_UART";
+Display1.uart.txPinInstance.$name          = "CONFIG_PIN_UART_TX";
+Display1.uart.txPinInstance.outputStrength = "Low";
+Display1.uart.rxPinInstance.$name          = "CONFIG_PIN_UART_RX";
+Display1.uart.uart.$assign                 = "UART0";
+
+AESECB1.$name = "CONFIG_AESECB_0";
+
+ECDH1.$name = "CONFIG_ECDH_0";
+
+ECDSA1.$name = "CONFIG_ECDSA_0";
+
+ECJPAKE1.$name = "CONFIG_ECJPAKE_0";
+
+NVS1.$name                    = "CONFIG_NVSINTERNAL";
+NVS1.internalFlash.$name      = "ti_drivers_nvs_NVSCC26XX0";
+NVS1.internalFlash.regionBase = 0x52000;
+NVS1.internalFlash.regionSize = 0x4000;
+
+
+SHA21.$name = "CONFIG_SHA2_0";
+
+TRNG1.$name = "CONFIG_TRNG_0";
+
+Watchdog1.$name            = "CONFIG_WATCHDOG0";
+Watchdog1.watchdog.$assign = "WDT0";
+
+Button1.$name         = "CONFIG_BTN_LEFT";
+Button1.$hardware     = system.deviceData.board.components["BTN-1"];
+Button1.gpioPin.$name = "CONFIG_GPIO_BTN1";
+Button1.gpioPin.pull  = "Pull Up";
+
+Button2.$name         = "CONFIG_BTN_RIGHT";
+Button2.$hardware     = system.deviceData.board.components["BTN-2"];
+Button2.gpioPin.$name = "CONFIG_GPIO_BTN2";
+Button2.gpioPin.pull  = "Pull Up";
+
+LED1.$name         = "CONFIG_LED_RED";
+LED1.$hardware     = system.deviceData.board.components.LED_RED;
+LED1.gpioPin.$name = "CONFIG_GPIO_RLED";
+
+LED2.$name         = "CONFIG_LED_GREEN";
+LED2.$hardware     = system.deviceData.board.components.LED_GREEN;
+LED2.gpioPin.$name = "CONFIG_GPIO_GLED";
+
+
+const NVS2	= NVS.addInstance();
+NVS2.$name 	= "CONFIG_NVS_OAD_UPDATE";
+NVS2.internalFlash.$name 	= "ti_drivers_nvs_NVSCC26XX1";
+
+NVS2.internalFlash.regionBase = 0x56000;
+NVS2.internalFlash.regionSize = 0x54000;
+
+
+BIOS.assertsEnabled = false;
+BIOS.heapBaseAddr   = "__primary_heap_start__";
+BIOS.heapEndAddr    = "__primary_heap_end__";
+
+const Hwi           = scripting.addModule("/ti/sysbios/family/arm/m3/Hwi", {}, false);
+Hwi.enableException = false;
+
+const Clock      = scripting.addModule("/ti/sysbios/knl/Clock", {}, false);
+Clock.tickPeriod = 10;
+
+const Timer = scripting.addModule("/ti/sysbios/family/arm/cc26xx/Timer", {}, false);
+
+Idle2.$name   = "powerIdle";
+Idle2.idleFxn = "Power_idleFunc";
+
+const Semaphore            = scripting.addModule("/ti/sysbios/knl/Semaphore", {}, false);
+Semaphore.supportsPriority = false;
+
+const Swi         = scripting.addModule("/ti/sysbios/knl/Swi", {}, false);
+Swi.numPriorities = 6;
+
+const Task             = scripting.addModule("/ti/sysbios/knl/Task", {}, false);
+Task.checkStackFlag    = false;
+Task.defaultStackSize  = 512;
+Task.idleTaskStackSize = 512;
+Task.numPriorities     = 6;
+
+Error.policy       = "Error_SPIN";
+Error.printDetails = false;
+
+const System           = scripting.addModule("/ti/sysbios/runtime/System", {}, false);
+System.abortFxn        = "System_abortSpin";
+System.exitFxn         = "System_exitSpin";
+System.extendedFormats = "%f";
+System.supportModule   = "SysCallback";
+
+thread.deviceType                            = "mtd";
+thread.deviceTypeReadOnly                    = true;
+thread.pm.$name                              = "ti_thread_pm_thread_pm0";
+thread.pm.powerModeOperation                 = "alwaysOn";
+thread.rf.$name                              = "ti_thread_rf_thread_rf0";
+thread.rf.radioConfig.$name                  = "ti_devices_radioconfig_settings_ieee_15_40";
+thread.rf.radioConfig.codeExportConfig.$name = "ti_devices_radioconfig_code_export_param0";
+thread.network.$name                         = "ti_thread_network_thread_network0";
+thread.network.extPanID                      = "0x1111111122222222";
+thread.network.networkName                   = "OADDemo";
+thread.network.panID                         = "0x1235";
+thread.security.$name                        = "ti_thread_security_thread_security0";
+thread.security.pskd                         = "DWNLD1";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */
+Display1.uart.uart.txPin.$suggestSolution    = "boosterpack.4";
+Display1.uart.uart.rxPin.$suggestSolution    = "boosterpack.3";
+Button1.button.$suggestSolution              = "boosterpack.13";
+Button2.button.$suggestSolution              = "boosterpack.12";
+LED1.ledPin.$suggestSolution                 = "boosterpack.39";
+LED2.ledPin.$suggestSolution                 = "boosterpack.40";
+Timer.rtc.$suggestSolution                   = "RTC0";

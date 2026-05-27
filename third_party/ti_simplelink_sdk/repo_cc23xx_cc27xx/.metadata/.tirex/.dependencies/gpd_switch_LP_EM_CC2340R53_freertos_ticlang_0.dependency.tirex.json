@@ -1,0 +1,13 @@
+[
+    {
+        "files": [
+            "+../../gpd_switch.c -> gpd_switch.c",
+            "+../../gpd_switch.syscfg -> gpd_switch.syscfg",
+            "+../../README.md -> README.md",
+            "+../../osif/ti_f3_main.c -> osif/ti_f3_main.c",
+            "+../../osif/ti_f3_led_buttons.c -> osif/ti_f3_led_buttons.c",
+            "+../../dmm/rcl_override_dmm.c -> dmm/rcl_override_dmm.c",
+            "+lpf3_zigbee_freertos.cmd -> lpf3_zigbee_freertos.cmd"
+        ]
+    }
+]

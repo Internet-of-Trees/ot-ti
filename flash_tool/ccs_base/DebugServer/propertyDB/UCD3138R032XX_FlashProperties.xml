@@ -1,0 +1,899 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PropertyList xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <!--Nodes-->
+    <node id="FlashProgrammerNode">
+        <name>Flash Settings</name>
+        <children>
+            <child>ProgramLoadSettingsGroup</child>
+            <child>DebugAuthenticationGroup</child>
+			<child>SecureBootGroup</child>
+			<child>Flash_DataFlash_Group</child>
+			<child>Flash_CCFG_Group</child>
+            <child>Flash_KEYS1_Group</child>
+	    	<child>Flash_KEYS0_Group</child>
+	    	<child>Flash_Erase_Group</child>
+            <child>DeviceInfoGroup</child>
+        </children>
+    </node>
+
+<!--Groups -->
+
+<!-- 
+	PROGRAM LOAD SETTINGS GROUP
+-->  
+
+    <group id="ProgramLoadSettingsGroup">
+        <name>UCD3138R Program Load Settings</name>
+        <children>
+			<!-- child>Flash_LoadVerification</child -->
+			<!-- child>Flash_LoadVerificationText</child -->
+			<!-- child>FlashPageGroup</child -->
+			<child>ProgramFlash_BlockConfig_Prop</child>
+			<child>ProgramFlash_WriteFlash_Group</child>
+			<child>ProgramFlash_BootFlash_Group</child>
+        </children>
+    </group>
+
+	<group id="ProgramFlash_WriteFlash_Group">
+		<name>Write Options for Application Program</name>
+		<children>
+			<child>ProgramFlash_WriteFlash_Prop</child>
+			<child>Separator_Text_Prop</child>
+
+			<child>ProgramFlash_BlankCheck_Prop</child>
+			<child>Separator_Text_Prop</child>
+
+			<child>ProgramFlash_WriteChecksum_Prop</child>
+			<child>ProgramFlash_ChecksumValue_Prop</child>
+		</children>
+	</group>
+
+	<group id="ProgramFlash_BootFlash_Group">
+		<name>Write Options for Boot Program</name>
+		<children>
+			<child>BootFlash_HasBootFlash_Prop</child>
+			<child>BootFlash_BlankCheck_Prop</child>
+			<child>BootFlash_Write4kBChecksum_Prop</child>
+			<child>BootFlash_Write4kBChecksumValue_Prop</child>
+		</children>
+	</group>
+
+<!-- 
+	DEBUG AUTH GROUP
+-->  
+			 
+    <group id="DebugAuthenticationGroup">
+        <name>Debug authentication</name>
+        <children>
+            <child>DebugPassword</child>
+			<child>DebugLockStatus_Prop</child>
+			<child>SubmitAuth_Button_Prop</child>
+			<child>ReqPwdId_Prop</child>
+			<child>ReqPwdId_Button_Prop</child>
+        </children>
+    </group>
+
+<!-- 
+	SECURE BOOT GROUP
+-->  
+			 
+    <group id="SecureBootGroup">
+        <name>Secure Boot Settings</name>
+        <children>
+			<child>UpdateHash_Prop</child>
+			<child>Hash_Range_OptionList_Prop</child>
+			<child>Secure_Boot_Key_Prop</child>
+        </children>
+    </group>
+
+<!-- 
+	FLASH PAGE GROUP
+-->  
+    <group id="FlashPageGroup">
+        <name>Skip Sectors during Program Load</name>
+        <children>
+            <child>FlashPageToggle</child>
+            <child>FlashPageText</child>
+            <child>FlashPages</child>
+        </children>
+    </group>
+
+<!-- 
+	DEVICE INFO GROUPS
+-->	
+    <group id="DeviceInfoGroup">
+        <name>Device Information</name>
+        <children>
+            <child>DeviceInfoFlashSize</child>
+            <child>DeviceInfoRAMSize</child>
+            <child>DeviceInfoVariant</child>
+			<child>DeviceInfoRevision</child>
+            <child>ReadDeviceInfo</child>
+			<child>TargetFlashloaderFilename</child>
+			<child>Verbose_Enable_Prop</child>
+        </children>
+    </group>
+
+<!-- 
+	DATA FLASH GROUPS	
+-->
+	<group id="Flash_DataFlash_Group">
+		<name>DATA FLASH Options</name>
+		<children>
+            <child>DataFlash_OptionsListText_Prop</child>
+            <child>DataFlash_OptionsList_Prop</child>
+            <child>DataFlash_PageText_Prop</child>
+            <child>DataFlash_StartPage_Prop</child>
+            <child>DataFlash_EndPage_Prop</child>
+			<child>DataFlash_BlankCheck_Prop</child>
+			<child>DataFlash_BlankCheckText_Prop</child>
+		</children>
+	</group>
+
+<!-- 
+	CCFG GROUPS 
+-->
+    <group id="Flash_CCFG_Group">
+        <name>Customer Configuration (CCFG)</name>
+		<children>
+            <child>CCFG_OptionsListText_Prop</child>
+            <child>CCFG_OptionsList_Prop</child>
+			<!-- child>CCFG_BlankCheck_Prop</child -->
+        </children>
+    </group>
+
+<!-- 
+	KEYS1 GROUPS 
+-->
+    <group id="Flash_KEYS1_Group">
+        <name>Key Space1 Configuration (KEYS1)</name>
+		<children>
+            <child>KEYS1_OptionsListText_Prop</child>
+            <child>KEYS1_OptionsList_Prop</child>
+			<child>Separator_Text_Prop</child>
+			<child>KEYS1_BlankCheck_Prop</child>
+			<child>KEYS1_UpdateHash_Prop</child>
+			<child>KEYS1_Hash_Range_OptionList_Prop</child>
+        </children>
+    </group>
+
+<!-- 
+	KEYS0 GROUPS 
+-->
+    <group id="Flash_KEYS0_Group">
+        <name>Key Space0 Configuration (KEYS0)</name>
+		<children>
+            <child>KEYS0_OptionsListText_Prop</child>
+            <child>KEYS0_OptionsList_Prop</child>
+			<child>KEYS0_BlankCheck_Prop</child>
+        </children>
+    </group>
+
+<!-- 
+	ERASE GROUPS	
+-->
+	<group id="Flash_Erase_Group">
+		<name>ERASE OPERATIONS</name>
+		<children>
+			<child>Erase_Text_Prop</child>
+			<child>Separator_Text_Prop</child>
+			<child>Erase_What_Prop</child>
+			<child>Erase_StartAddr_Prop</child>
+			<child>Erase_EndAddr_Prop</child>
+			<child>Erase_Button_Prop</child>
+		</children>
+	</group>
+
+    <!--Categories -->
+    <categories>
+        <category>Program Load</category>
+		<category>Flash Erase</category>
+		<category>Data Flash</category>
+		<category>Boot Flash</category>
+        <category>CCFG</category>
+		<category>KEYS0</category>
+		<category>KEYS1</category>
+        <category>Debug Authentication</category>
+		<category>SECUREBOOT</category>
+        <category>Flash Page</category>
+        <category>Device Info</category>
+    </categories>
+
+<!-- 
+	PROGRAM LOAD PROPERTIES
+-->
+	<property id="Flash_LoadVerification">
+		<target>generic</target>
+		<name>Checksum Verification Post Download.</name>
+		<valueType>Boolean</valueType>
+		<defaultValue>0</defaultValue>
+        <categories>
+            <category>Program Load</category>
+        </categories>
+	</property>
+
+	<property id="Flash_LoadVerificationText">
+		<target>generic</target>
+		<name>Select this option to perform checksum verification of downloaded code in Program Flash.</name>
+		<valueType>Text</valueType>
+        <categories>
+            <category>Program Load</category>
+        </categories>
+	</property>
+
+	<property id="ProgramFlash_BlockConfig_Prop">
+		<target>generic</target>
+		<name>UCD31380R32XX Block Configuration</name>
+		<valueType>ChoiceList</valueType>
+		<values>
+			<value>Block 1 (16kB image)</value>
+			<value>Block 2 (16kB image)</value>
+			<value>Block 1+2 (32kB image)</value>
+		</values>
+		<defaultValue>Block 1 (16kB image)</defaultValue>
+        <categories>
+            <category>Program Load</category>
+        </categories>
+	</property>
+
+	<property id="ProgramFlash_WriteFlash_Prop">
+		<target>generic</target>
+		<name>WRITE Application Program</name>
+		<valueType>Boolean</valueType>
+		<defaultValue>1</defaultValue>
+        <categories>
+            <category>Program Load</category>
+        </categories>
+	</property>
+
+	<property id="ProgramFlash_BlankCheck_Prop">
+		<target>generic</target>
+		<name>Perform Blank Check Before Write</name>
+		<valueType>Boolean</valueType>
+		<defaultValue>0</defaultValue>
+		<enableIf>
+			<property id="ProgramFlash_WriteFlash_Prop">1</property>
+		</enableIf>
+        <categories>
+            <category>Program Load</category>
+        </categories>
+	</property>
+
+	<property id="ProgramFlash_WriteChecksum_Prop">
+		<target>generic</target>
+		<name>WRITE Checksum</name>
+		<valueType>Boolean</valueType>
+		<defaultValue>0</defaultValue>
+		<enableIf>
+			<property id="ProgramFlash_WriteFlash_Prop">1</property>
+		</enableIf>
+        <categories>
+            <category>Program Load</category>
+        </categories>
+	</property>
+
+	<property id="ProgramFlash_ChecksumValue_Prop">
+		<target>generic</target>
+		<name>Program Flash Checksum:</name>
+		<valueType>String</valueType>
+		<defaultValue>PROGRAM FLASH CHECKSUM VISIBLE HERE AFTER DOWNLOAD</defaultValue>
+		<readOnly>1</readOnly>
+        <categories>
+            <category>Program Load</category>
+        </categories>
+	</property>
+
+<!-- 
+	BOOT FLASH PROPERTIES
+-->
+	<property id="BootFlash_HasBootFlash_Prop">
+		<target>generic</target>
+		<name>Write Boot Program (if firmware supports a boot program)</name>
+		<valueType>Boolean</valueType>
+		<defaultValue>0</defaultValue>
+        <categories>
+            <category>Boot Flash</category>
+        </categories>
+	</property>
+	
+	<property id="BootFlash_BlankCheck_Prop">
+		<target>generic</target>
+		<name>Perform Blank Check Before Write</name>
+		<valueType>Boolean</valueType>
+		<defaultValue>0</defaultValue>
+		<enableIf>
+			<property id="BootFlash_HasBootFlash_Prop">1</property>
+		</enableIf>
+        <categories>
+            <category>Boot Flash</category>
+        </categories>
+	</property>
+
+	<property id="BootFlash_Write4kBChecksum_Prop">
+		<target>generic</target>
+		<name>WRITE 4kB Boot Flash Checksum</name>
+		<valueType>Boolean</valueType>
+		<defaultValue>0</defaultValue>
+		<enableIf>
+			<property id="BootFlash_HasBootFlash_Prop">1</property>
+		</enableIf>
+        <categories>
+            <category>Boot Flash</category>
+        </categories>
+	</property>
+
+	<property id="BootFlash_Write4kBChecksumValue_Prop">
+		<target>generic</target>
+		<name>Boot Flash 4kB Checksum:</name>
+		<valueType>String</valueType>
+		<defaultValue>BOOT FLASH CHECKSUM VISIBLE HERE AFTER DOWNLOAD</defaultValue>
+		<readOnly>1</readOnly>
+        <categories>
+            <category>Boot Flash</category>
+        </categories>
+	</property>
+<!-- 
+	ERASE PROPERTIES
+-->
+	<property id="Erase_Text_Prop">
+		<target>generic</target>
+		<name>This section allows immediate erase operations to the device flash memory.</name>
+		<valueType>Text</valueType>
+        <categories>
+            <category>Flash Erase</category>
+        </categories>
+	</property>
+
+	<property id="Erase_What_Prop">
+		<target>generic</target>
+		<name><!-- What to Erase --></name>
+		<valueType>ChoiceList</valueType>
+		<values>
+			<value>Program Flash, CCFG, KEYS0, KEYS1 and Data Flash (entire device)</value>
+			<value>Program Flash MAIN0</value>
+			<value>Program Flash MAIN1</value>
+			<value>Data Flash (All data flash blocks)</value>
+			<value>CCFG (Entire CCFG)</value>
+			<value>KEYS0 (Entire KEYS0)</value>
+			<value>KEYS1 (Entire KEYS1)</value>
+			<value>Meta data flash</value>
+			<value>By Address Range</value>
+		</values>
+		<defaultValue>Program Flash, CCFG, KEYS0, KEYS1 and Data Flash (entire device)</defaultValue>
+        <categories>
+            <category>Flash Erase</category>
+        </categories>
+	</property>
+
+	<property id="Erase_StartAddr_Prop">
+		<target>generic</target>
+		<name>Start Address(Sector Starting Address): 0x</name>
+		<valueType>String</valueType>
+		<defaultValue>0</defaultValue>
+		<enableIf>
+			<property id="Erase_What_Prop">By Address Range</property>
+		</enableIf>
+        <categories>
+            <category>Flash Erase</category>
+        </categories>
+	</property>
+
+	<property id="Erase_EndAddr_Prop">
+		<target>generic</target>
+		<name>End Address: 0x</name>
+		<valueType>String</valueType>
+		<defaultValue>0</defaultValue>
+		<enableIf>
+			<property id="Erase_What_Prop">By Address Range</property>
+		</enableIf>
+        <categories>
+            <category>Flash Erase</category>
+        </categories>
+	</property>
+
+	<property id="Erase_Button_Prop">
+		<target>generic</target>
+		<name>Erase Flash Now</name>
+		<valueType>Button</valueType>
+		<action>DPActiveDebugSession.flash.performOperation("Erase")</action>
+        <categories>
+            <category>Flash Erase</category>
+        </categories>
+	</property>
+
+<!-- 
+	FLASH PAGE PROPERTIES
+-->  
+
+    <property id="FlashPageText">
+        <target>generic</target>
+        <name>Note: This option affects erase, program and verification.
+The specified sectors are not programmed. The sectors can be given as a range and/or single sectors.
+Example: "0-5,8" Skip erase/program/verify of sectors 0, 1, 2, 3, 4, 5, 8.
+        </name>
+        <valueType>Text</valueType>
+        <categories>
+            <category>Flash Page</category>
+        </categories>
+    </property>
+
+    <property id="FlashPageToggle">
+        <target>generic</target>
+        <name>Skip specified sectors during program flash load</name>
+        <valueType>Boolean</valueType>
+        <defaultValue>0</defaultValue>
+        <categories>
+            <category>Flash Page</category>
+        </categories>
+    </property>
+
+    <property id="FlashPages">
+        <target>generic</target>
+        <name>Sector(s): </name>
+        <valueType>String</valueType>
+        <defaultValue>0-5,8</defaultValue>
+        <enableIf>
+            <property id="FlashPageToggle">1</property>
+        </enableIf>
+        <categories>
+            <category>Flash Page</category>
+        </categories>
+    </property>
+
+<!-- 
+	DEBUG AUTH PROPERTIES
+-->  
+    <property id="DebugPassword">
+        <target>generic</target> <!-- ISA name for Cortex-M3/4 -->
+        <name>Debug Password</name>
+        <valueType>String</valueType>
+        <defaultValue>Open UCD3138R!</defaultValue>
+        <categories>
+            <category>Debug Authentication</category>
+        </categories>
+    </property>
+
+	<property id="DebugLockStatus_Prop">
+		<target>generic</target>
+		<name>Debug Lock Status</name>
+		<valueType>String</valueType>
+		<defaultValue>NA</defaultValue>
+		<readOnly>1</readOnly>
+        <categories>
+            <category>Debug Authetication</category>
+        </categories>
+	</property>
+
+    <property id="SubmitAuth_Button_Prop">
+        <target>generic</target>
+        <name>Submit Authentication</name>
+        <valueType>Button</valueType>
+        <action>DPActiveDebugSession.flash.performOperation("SubmitAuth")</action>
+        <categories>
+            <category>Debug Authentication</category>
+        </categories>
+    </property>
+
+	<property id="ReqPwdId_Prop">
+		<target>generic</target>
+		<name>Request Debug Password ID</name>
+		<valueType>String</valueType>
+		<defaultValue>NA</defaultValue>
+		<readOnly>1</readOnly>
+        <categories>
+            <category>Debug Authetication</category>
+        </categories>
+	</property>
+
+    <property id="ReqPwdId_Button_Prop">
+        <target>generic</target>
+        <name>Request</name>
+        <valueType>Button</valueType>
+        <action>DPActiveDebugSession.flash.performOperation("ReadPwdId")</action>
+        <categories>
+            <category>Debug Authentication</category>
+        </categories>
+    </property>
+
+<!-- 
+	SECURE BOOT PROPERTIES 
+-->
+	<property id="UpdateHash_Prop">
+		<target>generic</target>
+		<name>Program Secure Boot Hash</name>
+		<valueType>Boolean</valueType>
+		<defaultValue>0</defaultValue>
+        <categories>
+            <category>SECUREBOOT</category>
+        </categories>
+	</property>
+	
+	<property id="Secure_Boot_Key_Prop">
+		<target>generic</target>
+		<name>Secure Boot Key(256bit) in HEX(ABCDEF1234...)</name>
+		<valueType>String</valueType>
+		<defaultValue>WRITE SECURE BOOT KEY</defaultValue>
+		<enableIf>
+			<property id="UpdateHash_Prop">1</property>
+		</enableIf>
+        <categories>
+            <category>SECUREBOOT</category>
+        </categories>
+	</property>
+
+	<property id="Hash_Range_OptionList_Prop">
+		<target>generic</target>
+		<name>Secure Boot Range</name>
+		<valueType>ChoiceList</valueType>
+		<values>
+			<value>4kB</value>
+			<value>8kB</value>
+		</values>
+		<defaultValue>4kB</defaultValue>
+		<enableIf>
+			<property id="UpdateHash_Prop">1</property>
+		</enableIf>
+        <categories>
+            <category>SECUREBOOT</category>
+        </categories>
+	</property>
+
+<!-- 
+	DEVICE INFO PROPERTIES 
+-->
+    <property id="DeviceInfoFlashSize">
+        <target>generic</target>
+        <name>Flash Size</name>
+        <valueType>String</valueType>
+        <defaultValue>NA</defaultValue>
+        <readOnly>1</readOnly>
+        <categories>
+            <category>Device Info</category>
+        </categories>
+    </property>
+
+    <property id="DeviceInfoRAMSize">
+        <target>generic</target>
+        <name>RAM Size</name>
+        <valueType>String</valueType>
+        <defaultValue>NA</defaultValue>
+        <readOnly>1</readOnly>
+        <categories>
+            <category>Device Info</category>
+        </categories>
+    </property>
+
+    <property id="DeviceInfoVariant">
+        <target>generic</target>
+        <name>Device Variant</name>
+        <valueType>String</valueType>
+        <defaultValue>NA</defaultValue>
+        <readOnly>1</readOnly>
+        <categories>
+            <category>Device Info</category>
+        </categories>
+    </property>
+
+    <property id="DeviceInfoRevision">
+        <target>generic</target>
+        <name>Device Revision</name>
+        <valueType>String</valueType>
+        <defaultValue>NA</defaultValue>
+        <readOnly>1</readOnly>
+        <categories>
+            <category>Device Info</category>
+        </categories>
+    </property>
+
+    <property id="ReadDeviceInfo">
+        <target>generic</target>
+        <name>Read Device Info</name>
+        <valueType>Button</valueType>
+        <action>DPActiveDebugSession.flash.performOperation("ReadDeviceInfo")</action>
+        <categories>
+            <category>Device Info</category>
+        </categories>
+    </property>
+
+	<property id="Verbose_Enable_Prop">
+		<target>genric</target>
+		<name>Enable Verbose Logging</name>
+		<valueType>Boolean</valueType>
+		<defaultValue>1</defaultValue>	
+        <categories>
+            <category>Device Info</category>
+        </categories>
+	</property>	
+
+	<property id="TargetFlashloaderFilename">
+		<target>generic</target>
+		<name></name>
+		<valueType>String</valueType>
+		<defaultValue>UCD3138R_target_flashloader.out</defaultValue>
+        <readOnly>1</readOnly>
+		<hidden />
+	</property>
+
+<!-- 
+	DATA FLASH PROPERTIES
+-->
+	<property id="DataFlash_OptionsListText_Prop">
+		<target>generic</target>
+		<name>Writing to data flash includes the following options:
+	Download: Mass erase data flash prior to writing.
+	Erase:    Mass erase data flash, no writing occurs.
+	Skip:     NO erase and NO writing of data flash occurs.
+	Partial:  Only pages specified below will be erased, then written.</name>
+		<valueType>Text</valueType>
+        <categories>
+            <category>Data Flash</category>
+        </categories>
+	</property>
+
+	<property id="DataFlash_OptionsList_Prop">
+		<target>generic</target>
+		<name></name>
+		<valueType>ChoiceList</valueType>
+		<values>
+			<value>Download Data Flash</value>
+			<value>Erase Data Flash</value>
+			<value>Skip Data Flash</value>
+			<value>Partial Data Flash</value>
+		</values>
+		<defaultValue>Download Data Flash</defaultValue>
+        <categories>
+            <category>Data Flash</category>
+        </categories>
+	</property>
+
+	<property id="DataFlash_PageText_Prop">
+		<target>generic</target>
+		<name>NOTE: End Page value must be greater than or equal to Start Page value.</name>
+		<valueType>Text</valueType>
+        <categories>
+            <category>Data Flash</category>
+        </categories>
+	</property>
+	
+	<property id="DataFlash_StartPage_Prop">
+		<target>generic</target>
+		<name>Start Page:</name>
+		<valueType>Numeric</valueType>
+		<defaultValue>0</defaultValue>
+		<enableIf>
+			<property id="DataFlash_OptionsList_Prop">Partial Data Flash</property>
+		</enableIf>
+		<lower>0</lower>
+		<upper>6</upper>
+        <categories>
+            <category>Data Flash</category>
+        </categories>
+	</property>
+
+	<property id="DataFlash_EndPage_Prop">
+		<target>generic</target>
+		<name>End Page:</name>
+		<valueType>Numeric</valueType>
+		<defaultValue>6</defaultValue>
+		<enableIf>
+			<property id="DataFlash_OptionsList_Prop">Partial Data Flash</property>
+		</enableIf>
+		<lower>0</lower>
+		<upper>6</upper>
+        <categories>
+            <category>Data Flash</category>
+        </categories>
+	</property>
+
+	<property id="DataFlash_BlankCheck_Prop">
+		<target>generic</target>
+		<name>Perform Blank Check on Data Flash Before Programming</name>
+		<valueType>Boolean</valueType>
+		<defaultValue>0</defaultValue>
+		<disableIf>
+			<property id="DataFlash_OptionsList_Prop">Skip Data Flash</property>
+		</disableIf>
+        <categories>
+            <category>Data Flash</category>
+        </categories>
+	</property>
+
+	<property id="DataFlash_BlankCheckText_Prop">
+		<target>generic</target>
+		<name>NOTE: This option is not available if you select to skip data flash. If partial is selected, only those pages specified will be checked.</name>
+		<valueType>Text</valueType>
+        <categories>
+            <category>Data Flash</category>
+        </categories>
+	</property>
+
+<!-- 
+	CCFG FLASH PROPERTIES 
+-->
+	<property id="CCFG_OptionsListText_Prop">
+		<target>generic</target>
+		<name>Writing to CCFG includes the following options:
+	Download: Mass erase CCFG prior to writing.
+	Erase:    Mass erase CCFG, no writing occurs.
+	Skip:     NO erase and NO writing of CCFG occurs.</name>
+		<valueType>Text</valueType>
+        <categories>
+            <category>CCFG</category>
+        </categories>
+	</property>
+
+	<property id="CCFG_OptionsList_Prop">
+		<target>generic</target>
+		<name></name>
+		<valueType>ChoiceList</valueType>
+		<values>
+			<value>Download CCFG</value>
+			<value>Erase CCFG</value>
+			<value>Skip CCFG</value>
+		</values>
+		<defaultValue>Download CCFG</defaultValue>
+        <categories>
+            <category>CCFG</category>
+        </categories>
+	</property>
+
+	<property id="CCFG_BlankCheck_Prop">
+		<target>generic</target>
+		<name>Perform Blank Check on CCFG Before Programming</name>
+		<valueType>Boolean</valueType>
+		<defaultValue>0</defaultValue>
+		<disableIf>
+			<property id="CCFG_OptionsList_Prop">Skip CCFG</property>
+		</disableIf>
+        <categories>
+            <category>CCFG</category>
+        </categories>
+	</property>
+	
+<!-- 
+	KEYS1 FLASH PROPERTIES 
+-->
+	<property id="KEYS1_OptionsListText_Prop">
+		<target>generic</target>
+		<name>Writing to KEYS1 includes the following options:
+	Download: Mass erase KEYS1 prior to writing.
+	Erase:    Mass erase KEYS1, no writing occurs.
+	Skip:     NO erase and NO writing of KEYS1 occurs.</name>
+		<valueType>Text</valueType>
+        <categories>
+            <category>KEYS1</category>
+        </categories>
+	</property>
+
+	<property id="KEYS1_OptionsList_Prop">
+		<target>generic</target>
+		<name></name>
+		<valueType>ChoiceList</valueType>
+		<values>
+			<value>Download KEYS1</value>
+			<value>Erase KEYS1</value>
+			<value>Skip KEYS1</value>
+		</values>
+		<defaultValue>Download KEYS1</defaultValue>
+        <categories>
+            <category>KEYS1</category>
+        </categories>
+	</property>
+
+	<property id="KEYS1_BlankCheck_Prop">
+		<target>generic</target>
+		<name>Perform Blank Check on KEYS1 Before Programming</name>
+		<valueType>Boolean</valueType>
+		<defaultValue>0</defaultValue>
+		<disableIf>
+			<property id="KEYS1_OptionsList_Prop">Skip KEYS1</property>
+		</disableIf>
+        <categories>
+            <category>KEYS1</category>
+        </categories>
+	</property>
+
+	<property id="KEYS1_UpdateHash_Prop">
+		<target>generic</target>
+		<name>Program Secure Boot Hash</name>
+		<valueType>Boolean</valueType>
+		<defaultValue>0</defaultValue>
+		<enableIf>
+			<property id="KEYS1_OptionsList_Prop">Download KEYS1</property>
+		</enableIf>
+        <categories>
+            <category>KEYS1</category>
+        </categories>
+	</property>
+
+	<property id="KEYS1_Hash_Range_OptionList_Prop">
+		<target>generic</target>
+		<name>Secure Boot Range</name>
+		<valueType>ChoiceList</valueType>
+		<values>
+			<value>4kB</value>
+			<value>8kB</value>
+		</values>
+		<defaultValue>4kB</defaultValue>
+		<enableIf>
+			<property id="KEYS1_UpdateHash_Prop">1</property>
+		</enableIf>
+        <categories>
+            <category>KEYS1</category>
+        </categories>
+	</property>
+
+<!-- 
+	KEYS0 FLASH PROPERTIES 
+-->
+	<property id="KEYS0_OptionsListText_Prop">
+		<target>generic</target>
+		<name>Writing to KEYS0 includes the following options:
+	Download: Mass erase KEYS0 prior to writing.
+	Erase:    Mass erase KEYS0, no writing occurs.
+	Skip:     NO erase and NO writing of KEYS0 occurs.</name>
+		<valueType>Text</valueType>
+        <categories>
+            <category>KEYS0</category>
+        </categories>
+	</property>
+
+	<property id="KEYS0_OptionsList_Prop">
+		<target>generic</target>
+		<name></name>
+		<valueType>ChoiceList</valueType>
+		<values>
+			<value>Download KEYS0</value>
+			<value>Erase KEYS0</value>
+			<value>Skip KEYS0</value>
+		</values>
+		<defaultValue>Download KEYS0</defaultValue>
+        <categories>
+            <category>KEYS0</category>
+        </categories>
+	</property>
+
+	<property id="KEYS0_BlankCheck_Prop">
+		<target>generic</target>
+		<name>Perform Blank Check on KEYS0 Before Programming</name>
+		<valueType>Boolean</valueType>
+		<defaultValue>0</defaultValue>
+		<disableIf>
+			<property id="KEYS0_OptionsList_Prop">Skip KEYS0</property>
+		</disableIf>
+        <categories>
+            <category>KEYS0</category>
+        </categories>
+	</property>
+
+<!-- 
+	MemoryRangeX used by Uniflash memory view 
+-->
+    <property id="MemoryRange0">
+        <target>generic</target>
+        <name>CCFG</name>
+        <valueType>String</valueType>
+        <defaultValue>0x4E040000-0x4E0401FF</defaultValue>
+        <readOnly>1</readOnly>
+        <hidden />
+    </property>
+
+    <property id="MemoryRange1">
+        <target>generic</target>
+        <name>KEYS0</name>
+        <valueType>String</valueType>
+        <defaultValue>0x4E020000-0x4E0201FF</defaultValue>
+        <readOnly>1</readOnly>
+        <hidden />
+    </property>
+
+    <property id="MemoryRange2">
+        <target>generic</target>
+        <name>KEYS1</name>
+        <valueType>String</valueType>
+        <defaultValue>0x4E060000-0x4E0601FF</defaultValue>
+        <readOnly>1</readOnly>
+        <hidden />
+    </property>
+    <!-- fin -->
+</PropertyList>

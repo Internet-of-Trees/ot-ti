@@ -1,0 +1,1662 @@
+{
+  "phy_def": {
+    "release": "external",
+    "device": [
+      {
+        "name": "CC2340R5"
+      },
+      {
+        "name": "CC2340R53"
+      },
+      {
+        "name": "CC2340R22"
+      }
+    ],
+    "variant": {
+      "min_freq": "2400",
+      "max_freq": "2483",
+      "protocol": "Proprietary",
+      "abbreviation": "msk_250_kbps_fec",
+      "default_clone_name": "Custom MSK 250 kbps FEC",
+      "state": {
+        "quality": "experimental",
+        "device_name_list": "CC2340R5,CC2340R53,CC2340R22"
+      }
+    },
+    "phy_properties": [
+      {
+        "category": "Run-time properties",
+        "type": "run_time",
+        "property": [
+          {
+            "name": "frequency",
+            "label": "Frequency",
+            "type": "float",
+            "decimals": "4",
+            "unit": "MHz",
+            "step": "0.01",
+            "min": "2400.0",
+            "max": "2483.0",
+            "value": "2440.0"
+          },
+          {
+            "name": "txPower",
+            "label": "TX output power",
+            "type": "tx_power",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "category": "Start of packet",
+        "property": {
+          "name": "syncWord",
+          "label": "Synchronization word",
+          "type": "hex",
+          "min": "0x00000000",
+          "max": "0xFFFFFFFF",
+          "value": "0x930B51DE",
+          "desc_id": "syncWord32"
+        }
+      },
+      {
+        "category": "Packet data",
+        "property": [
+          {
+            "name": "whitening",
+            "label": "Whitening",
+            "type": "dec",
+            "min": "0",
+            "max": "2",
+            "value": "0",
+            "enum": [
+              {
+                "value": "0",
+                "label": "Disabled"
+              },
+              {
+                "value": "1",
+                "label": "CC2500 compatible"
+              },
+              {
+                "value": "2",
+                "label": "PN9"
+              }
+            ]
+          },
+          {
+            "name": "packetLengthSize",
+            "label": "Payload length",
+            "type": "dec",
+            "min": "0",
+            "max": "1",
+            "value": "1",
+            "enum": [
+              {
+                "value": "0",
+                "label": "Fixed"
+              },
+              {
+                "value": "1",
+                "label": "Variable, 8-bit length field"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "test_properties": [
+      {
+        "mode_list": "packet_tx",
+        "view": "test",
+        "property": {
+          "name": "txMinPacketInterval",
+          "label": "Minimum packet interval",
+          "type": "dec",
+          "unit": "ms",
+          "min": "0",
+          "max": "65535",
+          "value": "10"
+        }
+      },
+      {
+        "mode_list": "packet_rx",
+        "view": "test",
+        "property": {
+          "name": "rxFixedPayloadLength",
+          "label": "Fixed payload length",
+          "type": "dec",
+          "unit": "bytes",
+          "min": "0",
+          "max": "255",
+          "value": "12",
+          "script": {
+            "role": "activate",
+            "#text": "getPhyProperty(\"packetLengthSize\") == 0"
+          }
+        }
+      }
+    ],
+    "rcl_test_mode": [
+      {
+        "mode": "packet_tx",
+        "label": "Packet TX",
+        "rcl_command": {
+          "name": "CMD_GENERIC_TX",
+          "rcl_command_field": [
+            {
+              "name": "rfFrequency",
+              "script": {
+                "role": "update",
+                "#text": "Math.floor(getPhyProperty(\"frequency\") * 1e6)"
+              }
+            },
+            {
+              "name": "syncWord",
+              "script": {
+                "role": "update",
+                "#text": "getPhyProperty(\"syncWord\")"
+              }
+            },
+            {
+              "name": "txPower.fraction",
+              "script": {
+                "role": "update",
+                "#text": "Math.ceil(getTxPowerValue() * 2) & 1"
+              }
+            },
+            {
+              "name": "txPower.dBm",
+              "script": {
+                "role": "update",
+                "#text": "Math.ceil(getTxPowerValue() * 2) >> 1"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "mode": "packet_rx",
+        "label": "Packet RX",
+        "rcl_command": {
+          "name": "CMD_GENERIC_RX",
+          "rcl_command_field": [
+            {
+              "name": "rfFrequency",
+              "script": {
+                "role": "update",
+                "#text": "Math.floor(getPhyProperty(\"frequency\") * 1e6)"
+              }
+            },
+            {
+              "name": "syncWordA",
+              "script": {
+                "role": "update",
+                "#text": "getPhyProperty(\"syncWord\")"
+              }
+            },
+            {
+              "name": "maxPktLen",
+              "script": {
+                "role": "update",
+                "#text": "(getPhyProperty(\"packetLengthSize\") == 0) ? getTestProperty(\"rxFixedPayloadLength\") : 255"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "rcl_registers": {
+      "usage_filter": "stack",
+      "rcl_register_field_settings": [
+        {
+          "feature_filter": "common",
+          "data": [
+            {
+              "reg": {
+                "LRFDPBE.MDMCMDPAR0.VAL": {
+                  "value": "55"
+                },
+                "LRFDPBE.MDMCMDPAR1.VAL": {
+                  "value": "0"
+                },
+                "LRFDPBE.MDMCMDPAR2.VAL": {
+                  "value": "43690"
+                },
+                "LRFDPBE.POLY0L.VALLSB": {
+                  "value": "0"
+                },
+                "LRFDPBE.POLY0H.VALMSB": {
+                  "value": "0"
+                },
+                "LRFDPBE.POLY1L.VALLSB": {
+                  "value": "0"
+                },
+                "LRFDPBE.POLY1H.VALMSB": {
+                  "value": "32773"
+                },
+                "LRFDPBE.PHACFG.MODE1": {
+                  "value": "0"
+                },
+                "LRFDPBE.PHACFG.MODE0": {
+                  "value": "0"
+                },
+                "LRFDPBE.FCFG0.TXACOM": {
+                  "value": "1"
+                },
+                "LRFDPBE.FCFG0.TXADEAL": {
+                  "value": "0"
+                },
+                "LRFDPBE.FCFG0.RXACOM": {
+                  "value": "0"
+                },
+                "LRFDPBE.FCFG0.RXADEAL": {
+                  "value": "1"
+                },
+                "LRFDPBE.FCFG1.TXSTRT": {
+                  "value": "196"
+                },
+                "LRFDPBE.FCFG2.TXSIZE": {
+                  "value": "134"
+                },
+                "LRFDPBE.FCFG3.RXSTRT": {
+                  "value": "128"
+                },
+                "LRFDPBE.FCFG4.RXSIZE": {
+                  "value": "67"
+                },
+                "LRFDPBE.TXFWBTHRS.BYTES": {
+                  "value": "2"
+                },
+                "LRFDPBE.RXFRBTHRS.BYTES": {
+                  "value": "4"
+                },
+                "LRFDPBE.TIMCTL.SRC0": {
+                  "value": "1"
+                },
+                "LRFDPBE.TIMPRE.PRE0": {
+                  "value": "11"
+                },
+                "PBE_GENERIC_RAM.MAXLEN.VAL": {
+                  "value": "5"
+                },
+                "PBE_GENERIC_RAM.PHY.RFESEL": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.PHY.MCESEL": {
+                  "value": "1"
+                },
+                "PBE_GENERIC_RAM.SYNTHCALTIMEOUT.VAL": {
+                  "value": "180"
+                },
+                "PBE_GENERIC_RAM.PKTCFG.WHITEORDER": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.PKTCFG.CRCORDER": {
+                  "value": "1"
+                },
+                "PBE_GENERIC_RAM.PKTCFG.BITORDER": {
+                  "value": "1"
+                },
+                "PBE_GENERIC_RAM.PKTCFG.HDRORDER": {
+                  "value": "1"
+                },
+                "PBE_GENERIC_RAM.PKTCFG.CRCINCHDR": {
+                  "value": "1"
+                },
+                "PBE_GENERIC_RAM.PKTCFG.CRCINCSW": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.PKTCFG.NUMHDRBITS": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.NUMCRCBITS.VAL": {
+                  "value": "16"
+                },
+                "PBE_GENERIC_RAM.FIFOCFG.APPENDTIMESTAMP": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.FIFOCFG.APPENDRSSI": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.FIFOCFG.APPENDFREQEST": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.FIFOCFG.APPENDLQI": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.FIFOCFG.APPENDSTATUS": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.FIFOCFG.APPENDCRC": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.FIFOCFG.AUTOFLUSHEMPTY": {
+                  "value": "1"
+                },
+                "PBE_GENERIC_RAM.FIFOCFG.AUTOFLUSHIGN": {
+                  "value": "1"
+                },
+                "PBE_GENERIC_RAM.FIFOCFG.AUTOFLUSHCRC": {
+                  "value": "1"
+                },
+                "PBE_GENERIC_RAM.FIFOCFG.LENOPTPAD": {
+                  "value": "3"
+                },
+                "PBE_GENERIC_RAM.EXTRABYTES.VAL": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.WHITEINIT.VAL": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.CRCINITL.VALLSB": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.CRCINITH.VALMSB": {
+                  "value": "65535"
+                },
+                "PBE_GENERIC_RAM.LENCFG.NUMLENBITS": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.LENCFG.LENPOS": {
+                  "value": "0"
+                },
+                "PBE_GENERIC_RAM.LENOFFSET.VAL": {
+                  "value": "0"
+                },
+                "LRFDMDM.ADCDIGCONF.QBRANCHEN": {
+                  "value": "1"
+                },
+                "LRFDMDM.ADCDIGCONF.IBRANCHEN": {
+                  "value": "1"
+                },
+                "LRFDMDM.MODSYMMAP0.SYM0": {
+                  "value": "1"
+                },
+                "LRFDMDM.MODSYMMAP0.SYM1": {
+                  "value": "15"
+                },
+                "LRFDMDM.BAUD.RATEWORD": {
+                  "value": "8192"
+                },
+                "LRFDMDM.BAUDPRE.PRESCALER": {
+                  "value": "12"
+                },
+                "LRFDMDM.BAUDPRE.ALIGNVALUE": {
+                  "value": "0"
+                },
+                "LRFDMDM.BAUDPRE.EXTRATEWORD": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMMISC3.BDE1NUMSTAGES": {
+                  "value": "1"
+                },
+                "LRFDMDM.DEMMISC3.BDE1DVGA": {
+                  "value": "1"
+                },
+                "LRFDMDM.DEMMISC3.BDE1FILTMODE": {
+                  "value": "1"
+                },
+                "LRFDMDM.DEMMISC3.BDE2DECRATIO": {
+                  "value": "4"
+                },
+                "LRFDMDM.DEMMISC3.BDE2DVGA": {
+                  "value": "2"
+                },
+                "LRFDMDM.DEMMISC1.CHFIBW": {
+                  "value": "0"
+                },
+                "LRFDMDM.SPARE0.VAL": {
+                  "value": "2584"
+                },
+                "LRFDMDM.SPARE1.VAL": {
+                  "value": "20480"
+                },
+                "LRFDMDM.SPARE2.VAL": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFIFE0.FINEFOESEL": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFIFE0.FOCFFSEL": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFIFE0.ACCCNTMODE": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFIFE0.ACCPERIOD": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFIFE0.ACCEN": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFIFE0.IIRUSEINITIAL": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFIFE0.IIRGAIN": {
+                  "value": "2"
+                },
+                "LRFDMDM.DEMFIFE0.IIREN": {
+                  "value": "1"
+                },
+                "LRFDMDM.MODMAIN.FECSELECT": {
+                  "value": "0"
+                },
+                "LRFDMDM.MODMAIN.MODLEVELS": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMMISC1.MGE1SRCSEL": {
+                  "value": "2"
+                },
+                "LRFDMDM.DEMMISC1.CDCCOLRST": {
+                  "value": "1"
+                },
+                "LRFDMDM.DEMIQMC0.PHASEFACTOR": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMIQMC0.GAINFACTOR": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMMISC3.LQIPERIOD": {
+                  "value": "1"
+                },
+                "LRFDMDM.DEMMISC2.STIMESTONLY": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMMISC2.STIMTEAPERIOD": {
+                  "value": "1"
+                },
+                "LRFDMDM.DEMMISC2.STIMTEAGAIN": {
+                  "value": "7"
+                },
+                "LRFDMDM.DEMMISC2.PDIFLINPREDEN": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMMISC2.PDIFDESPECK": {
+                  "value": "1"
+                },
+                "LRFDMDM.DEMMISC2.PDIFIQCONJEN": {
+                  "value": "1"
+                },
+                "LRFDMDM.DEMMISC2.PDIFLIMITRANGE": {
+                  "value": "1"
+                },
+                "LRFDMDM.DEMMISC3.PDIFDECIM": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMMISC2.MAFCGAIN": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMDSBU.DSBUAVGLENGTH": {
+                  "value": "141"
+                },
+                "LRFDMDM.DEMDSBU.DSBUDELAY": {
+                  "value": "18"
+                },
+                "LRFDMDM.DEMCODC0.ESTSEL": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMCODC0.COMPSEL": {
+                  "value": "3"
+                },
+                "LRFDMDM.DEMCODC0.IIRUSEINITIAL": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMCODC0.IIRGAIN": {
+                  "value": "3"
+                },
+                "LRFDMDM.DEMCODC0.IIREN": {
+                  "value": "1"
+                },
+                "LRFDMDM.DEMCODC0.ACCMODE": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMCODC0.ACCPERIOD": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMCODC0.ACCEN": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFIDC0.COMPSEL": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFIDC0.ACCPERIOD": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFIDC0.ACCMODE": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFIDC0.ACCEN": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFEXB0.OUT2PASSTHROUGH": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFEXB0.OUT2SRCSEL": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFEXB0.OUT1PASSTHROUGH": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMFEXB0.OUT1SRCSEL": {
+                  "value": "2"
+                },
+                "LRFDMDM.DEMFEXB0.B3SRCSEL": {
+                  "value": "2"
+                },
+                "LRFDMDM.DEMFEXB0.B2SRCSEL": {
+                  "value": "1"
+                },
+                "LRFDMDM.DEMFEXB0.B1SRCSEL": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMDSXB0.B2SRCSEL": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMDSXB0.B1SRCSEL": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMDSXB0.OUTSRCSEL1": {
+                  "value": "1"
+                },
+                "LRFDMDM.DEMDSXB0.OUTSRCSEL2": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMMAFI0.C0C8": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMMAFI0.C1C7": {
+                  "value": "4"
+                },
+                "LRFDMDM.DEMMAFI1.C2C6": {
+                  "value": "32"
+                },
+                "LRFDMDM.DEMMAFI1.C3C5": {
+                  "value": "124"
+                },
+                "LRFDMDM.DEMMAFI2.C4": {
+                  "value": "194"
+                },
+                "LRFDMDM.DEMC1BE0.MASKB": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMC1BE0.MASKA": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMC1BE0.CASCCONF": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMC1BE0.COPYCONF": {
+                  "value": "15"
+                },
+                "LRFDMDM.DEMC1BE1.THRESHOLDB": {
+                  "value": "127"
+                },
+                "LRFDMDM.DEMC1BE1.THRESHOLDA": {
+                  "value": "40"
+                },
+                "LRFDMDM.DEMC1BE2.PEAKCONF": {
+                  "value": "1"
+                },
+                "LRFDMDM.DEMC1BE2.THRESHOLDC": {
+                  "value": "127"
+                },
+                "LRFDMDM.DEMSWQU0.AUTOMAFC": {
+                  "value": "0"
+                },
+                "LRFDMDM.DEMSWQU0.REFLEN": {
+                  "value": "31"
+                },
+                "LRFDMDM.VITCTRL.METRICS": {
+                  "value": "1"
+                },
+                "LRFDMDM.VITBRMETRIC54.MET5": {
+                  "value": "6"
+                },
+                "LRFDMDM.VITBRMETRIC54.MET4": {
+                  "value": "48"
+                },
+                "LRFDMDM.VITBRMETRIC76.MET7": {
+                  "value": "6"
+                },
+                "LRFDMDM.VITBRMETRIC76.MET6": {
+                  "value": "112"
+                },
+                "LRFDRFE.RSSIOFFSET.VAL": {
+                  "value": "0"
+                },
+                "LRFDRFE.MAGNCTL1.PERMODE": {
+                  "value": "1"
+                },
+                "LRFDRFE.MAGNCTL1.SCL": {
+                  "value": "3"
+                },
+                "LRFDRFE.MAGNCTL1.PER": {
+                  "value": "7"
+                },
+                "LRFDRFE.SPARE0.VAL": {
+                  "value": "13554"
+                },
+                "LRFDRFE.SPARE2.VAL": {
+                  "value": "16147"
+                },
+                "LRFDRFE.SPARE3.VAL": {
+                  "value": "2736"
+                },
+                "LRFDRFE.SPARE4.VAL": {
+                  "value": "0"
+                },
+                "LRFDRFE.MOD0.SCHEME": {
+                  "value": "3"
+                },
+                "LRFDRFE.MOD0.SYMSHP": {
+                  "value": "2"
+                },
+                "LRFDRFE.DTX0.SHP0": {
+                  "value": "154"
+                },
+                "LRFDRFE.DTX0.SHP1": {
+                  "value": "177"
+                },
+                "LRFDRFE.DTX1.SHP2": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX1.SHP3": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX2.SHP4": {
+                  "value": "153"
+                },
+                "LRFDRFE.DTX2.SHP5": {
+                  "value": "49"
+                },
+                "LRFDRFE.DTX3.SHP6": {
+                  "value": "1"
+                },
+                "LRFDRFE.DTX3.SHP7": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX4.SHP8": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX4.SHP9": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX5.SHP10": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX5.SHP11": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX6.SHP12": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX6.SHP13": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX7.SHP14": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX7.SHP15": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX8.SHP16": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX8.SHP17": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX9.SHP18": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX9.SHP19": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX10.SHP20": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX10.SHP21": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX11.SHP22": {
+                  "value": "0"
+                },
+                "LRFDRFE.DTX11.SHP23": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.PHYRSSIOFFSET.VAL": {
+                  "value": "83"
+                },
+                "RFE_COMMON_RAM.SPARE1SHADOW.VAL": {
+                  "value": "46"
+                },
+                "RFE_COMMON_RAM.AGCINFO.MODE": {
+                  "value": "1"
+                },
+                "LRFDRFE.LNA.TRIM": {
+                  "value": "0"
+                },
+                "LRFDRFE.LNA.IB": {
+                  "value": "1"
+                },
+                "LRFDRFE.LNA.BIAS": {
+                  "value": "1"
+                },
+                "LRFDRFE.IFAMPRFLDO.TRIM": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFAMPRFLDO.AAFCAP": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFAMPRFLDO.IFAMPIB": {
+                  "value": "3"
+                },
+                "LRFDRFE.PA0.TRIM": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFADC0.DITHERTRIM": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFADC0.DITHEREN": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFADC0.INT2ADJ": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFADC0.AAFCAP": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFADC1.NRZ": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFADC1.TRIM": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFADCLF.FF3": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFADCLF.FF2": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFADCLF.FF1": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFADCLF.INT3": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFADCQUANT.QUANTTHR": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFADCALDO.TRIMOUT": {
+                  "value": "0"
+                },
+                "LRFDRFE.IFADCDLDO.TRIMOUT": {
+                  "value": "0"
+                },
+                "LRFDRFE.ATSTREFH.BIAS": {
+                  "value": "1"
+                },
+                "LRFDRFE.ATSTREFH.IREFTRIM": {
+                  "value": "0"
+                },
+                "LRFDRFE.DCO.TAILRESTRIM": {
+                  "value": "0"
+                },
+                "LRFDRFE.DCO.CRSCAPCM": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIV.PDET": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIV.NMIREFTRIM": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIV.PMIREFTRIM": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIV.TXBBOOST": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIV.S1GFRC": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIV.BUFGAIN": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIV.BIAS": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIV.OUT": {
+                  "value": "1"
+                },
+                "LRFDRFE.DIV.RATIO": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIVLDO.SPARE15": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIVLDO.VOUTTRIM": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIVLDO.ITST": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIVLDO.TMUX": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIVLDO.SPARE3": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIVLDO.MODE": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIVLDO.BYPASS": {
+                  "value": "0"
+                },
+                "LRFDRFE.DIVLDO.CTL": {
+                  "value": "0"
+                },
+                "LRFDRFE.TDCLDO.VOUTTRIM": {
+                  "value": "0"
+                },
+                "LRFDRFE.DCOLDO0.FIRSTTRIM": {
+                  "value": "0"
+                },
+                "LRFDRFE.DCOLDO0.SECONDTRIM": {
+                  "value": "0"
+                },
+                "LRFDRFE.DCOLDO1.REFSRC": {
+                  "value": "0"
+                },
+                "LRFDRFE.DCOLDO1.DIVATST": {
+                  "value": "0"
+                },
+                "LRFDRFE.PRE1.HSDDC": {
+                  "value": "0"
+                },
+                "LRFDRFE.PRE2.MIDCALDIVLSB": {
+                  "value": "0"
+                },
+                "LRFDRFE.PRE2.CRSCALDIV": {
+                  "value": "24"
+                },
+                "LRFDRFE.PRE2.FSMDIV": {
+                  "value": "5"
+                },
+                "LRFDRFE.PRE3.FINECALDIV": {
+                  "value": "48"
+                },
+                "LRFDRFE.PRE3.MIDCALDIVMSB": {
+                  "value": "3"
+                },
+                "LRFDRFE.CAL0.TDCAVG": {
+                  "value": "2"
+                },
+                "LRFDRFE.MISC0.PHCPT": {
+                  "value": "0"
+                },
+                "LRFDRFE.MISC0.TDCCALCORR": {
+                  "value": "1"
+                },
+                "LRFDRFE.MISC0.TDCMSBCORR": {
+                  "value": "1"
+                },
+                "LRFDRFE.MISC0.DLYCANCRS": {
+                  "value": "2"
+                },
+                "LRFDRFE.PHEDISC.CNT": {
+                  "value": "3"
+                },
+                "LRFDRFE.PHEDISC.THR": {
+                  "value": "7"
+                },
+                "LRFDRFE.PLLMON0.PHELOLCNT": {
+                  "value": "3"
+                },
+                "LRFDRFE.PLLMON0.PHELOLTHR": {
+                  "value": "31"
+                },
+                "LRFDRFE.PLLMON0.FCTHR": {
+                  "value": "127"
+                },
+                "LRFDRFE.PLLMON1.PHELOCKCNT": {
+                  "value": "4"
+                },
+                "LRFDRFE.PLLMON1.PHELOCKTHR": {
+                  "value": "127"
+                },
+                "RFE_COMMON_RAM.TDCCAL0.STOP": {
+                  "value": "3"
+                },
+                "RFE_COMMON_RAM.TDCCAL1.SUB": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.TDCCAL2.AVG": {
+                  "value": "16"
+                },
+                "RFE_COMMON_RAM.DIVI.NMIREFTRIM": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVI.PMIREFTRIM": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVI.BIAS": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVI.BUFGAIN": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVI.OUT": {
+                  "value": "1"
+                },
+                "RFE_COMMON_RAM.DIVI.PDET": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVI.RATIO": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVI.S1GFRC": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVI.TXBOOST": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVF.NMIREFTRIM": {
+                  "value": "4"
+                },
+                "RFE_COMMON_RAM.DIVF.PMIREFTRIM": {
+                  "value": "4"
+                },
+                "RFE_COMMON_RAM.DIVF.BIAS": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVF.BUFGAIN": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVF.OUT": {
+                  "value": "1"
+                },
+                "RFE_COMMON_RAM.DIVF.PDET": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVF.RATIO": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVF.S1GFRC": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVF.TXBOOST": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOI.BYPASS": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOI.CTL": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOI.ITEST": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOI.MODE": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOI.ITST": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOI.TMUX": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOI.VOUTTRIM": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOF.BYPASS": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOF.CTL": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOF.ITEST": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOF.MODE": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOF.ITST": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOF.TMUX": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOF.VOUTTRIM": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.DIVLDOIOFF.VAL": {
+                  "value": "20"
+                },
+                "RFE_COMMON_RAM.LDOSETTLE.VAL": {
+                  "value": "71"
+                },
+                "RFE_COMMON_RAM.CHRGSETTLE.VAL": {
+                  "value": "46"
+                },
+                "RFE_COMMON_RAM.DCOSETTLE.VAL": {
+                  "value": "5"
+                },
+                "RFE_COMMON_RAM.IFAMPRFLDODEFAULT.TRIM": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.IFAMPRFLDOTX.TRIM": {
+                  "value": "127"
+                },
+                "RFE_COMMON_RAM.RTRIMMIN.VAL": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.RTRIMOFF.VAL": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.SYNTHCTL.CHRGFILT": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.SYNTHCTL.VREFBP": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.SYNTHCTL.TXWAITMOD": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.SYNTHCTL.PHEDISC": {
+                  "value": "1"
+                },
+                "RFE_COMMON_RAM.SYNTHCTL.RTRIMTST": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.SYNTHCTL.IIR": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.SYNTHCTL.REFDTHR": {
+                  "value": "1"
+                },
+                "RFE_COMMON_RAM.SYNTHCTL.FCDEM": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.TDCPLL.STOP": {
+                  "value": "4"
+                },
+                "LRFDRFE.CAL1.FCTOP": {
+                  "value": "127"
+                },
+                "LRFDRFE.CAL0.FCSTART": {
+                  "value": "64"
+                },
+                "LRFDRFE.CAL1.FCBOT": {
+                  "value": "0"
+                },
+                "LRFDRFE.PRE0.PLLDIV0": {
+                  "value": "6"
+                },
+                "LRFDRFE.PRE0.PLLDIV1": {
+                  "value": "7"
+                },
+                "RFE_COMMON_RAM.K1MSB.VAL": {
+                  "value": "266"
+                },
+                "RFE_COMMON_RAM.K1LSB.VAL": {
+                  "value": "22171"
+                },
+                "RFE_COMMON_RAM.K2BL.VAL": {
+                  "value": "301"
+                },
+                "RFE_COMMON_RAM.K2BL.HPM": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.K2AL.VAL": {
+                  "value": "52"
+                },
+                "RFE_COMMON_RAM.K2AL.HPM": {
+                  "value": "0"
+                },
+                "RFE_COMMON_RAM.K3BL.VAL": {
+                  "value": "4908"
+                },
+                "RFE_COMMON_RAM.K3AL.VAL": {
+                  "value": "1963"
+                },
+                "RFE_COMMON_RAM.K5.VAL": {
+                  "value": "37231"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "rcl_register_field": [
+        {
+          "name": "PBE_GENERIC_RAM.LENCFG.NUMLENBITS",
+          "script": {
+            "role": "update",
+            "#text": "getPhyProperty(\"packetLengthSize\") * 8"
+          }
+        },
+        {
+          "name": "PBE_GENERIC_RAM.PKTCFG.NUMHDRBITS",
+          "script": {
+            "role": "update",
+            "#text": "getPhyProperty(\"packetLengthSize\") * 8"
+          }
+        },
+        {
+          "name": "LRFDPBE.POLY0L.VALLSB",
+          "script": {
+            "role": "update",
+            "#text": "(getPhyProperty(\"whitening\") == 2 || getPhyProperty(\"whitening\") == 1) ? 0x0000 : 0x0000"
+          }
+        },
+        {
+          "name": "LRFDPBE.POLY0H.VALMSB",
+          "script": {
+            "role": "update",
+            "#text": "(getPhyProperty(\"whitening\") == 2 || getPhyProperty(\"whitening\") == 1) ? 0x1080 : 0x0000"
+          }
+        },
+        {
+          "name": "PBE_GENERIC_RAM.WHITEINIT.VAL",
+          "script": {
+            "role": "update",
+            "#text": "(getPhyProperty(\"whitening\") == 2 || getPhyProperty(\"whitening\") == 1) ? 0x000F : 0x0000"
+          }
+        },
+        {
+          "name": "PBE_GENERIC_RAM.PKTCFG.WHITEORDER",
+          "script": {
+            "role": "update",
+            "#text": "(getPhyProperty(\"whitening\") == 1) ? 0x1 : 0x0"
+          }
+        }
+      ],
+      "rcl_struct": {
+        "name": "LRF_SwParam",
+        "instance": "LRF_swParam",
+        "rcl_struct_field": [
+          {
+            "name": "swConfig",
+            "value": "LRF_swConfig"
+          },
+          {
+            "name": "txPowerTable",
+            "value": "LRF_txPowerTable"
+          },
+          {
+            "name": "trimDef",
+            "value": "rf_trim_data"
+          }
+        ]
+      },
+      "group": "Combined",
+      "id": "combinedRegConfig"
+    },
+    "variable": [
+      {
+        "name": "frequency",
+        "unit": "MHz",
+        "decimals": "5"
+      },
+      {
+        "name": "tx_power",
+        "unit": "dBm"
+      }
+    ],
+    "rcl_lrf_fw_image": [
+      {
+        "role": "pbe_image",
+        "variable": "LRF_PBE_binary_generic",
+        "header": "rf_patches/lrf_pbe_binary_generic.h",
+        "data": "lrf_pbe_binary_generic_cc23x0r5.c",
+        "offset": "4",
+        "addr": "0x40090000",
+        "code": [
+          "/*",
+          "* Copyright (c) 2018-2025, Texas Instruments Incorporated",
+          "* All rights reserved.",
+          "*",
+          "* Redistribution and use in source and binary forms, with or without",
+          "* modification, are permitted provided that the following conditions",
+          "* are met:",
+          "*",
+          "* *  Redistributions of source code must retain the above copyright",
+          "*    notice, this list of conditions and the following disclaimer.",
+          "*",
+          "* *  Redistributions in binary form must reproduce the above copyright",
+          "*    notice, this list of conditions and the following disclaimer in the",
+          "*    documentation and/or other materials provided with the distribution.",
+          "*",
+          "* *  Neither the name of Texas Instruments Incorporated nor the names of",
+          "*    its contributors may be used to endorse or promote products derived",
+          "*    from this software without specific prior written permission.",
+          "*",
+          "* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"",
+          "* AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,",
+          "* THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR",
+          "* PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR",
+          "* CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,",
+          "* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,",
+          "* PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;",
+          "* OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,",
+          "* WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR",
+          "* OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,",
+          "* EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.",
+          "*/",
+          "/*",
+          "*  ======== lrf_pbe_binary_generic.c ========",
+          "*/",
+          "0x000002E8, 0x70006012, 0x00000000, 0x6363634E, 0x637F6393, 0x6397638F, 0x603D6387, 0x000060E5,",
+          "0x07070019, 0x00000000, 0x67C47282, 0xB070B822, 0x72827100, 0x8A1D80C7, 0x22208CF0, 0x26EB401E,",
+          "0xC150B090, 0x4F931C07, 0x78F2C071, 0x94819491, 0x94A29571, 0x318080C0, 0x1E003980, 0x1E104332,",
+          "0x1E20403F, 0xC101403F, 0x4B931810, 0x11011630, 0x6C011401, 0x611963C0, 0x6050604C, 0x12026306,",
+          "0x63A0639F, 0x93908910, 0xC041B370, 0xC01C9191, 0xA370673F, 0x1E0081C0, 0x7000438F, 0xB0796738,",
+          "0x603D6440, 0x6453B079, 0xC051603D, 0xC07C9191, 0x673FB097, 0x1E0081C0, 0x22004055, 0x70004397,",
+          "0x72517250, 0x8921C034, 0x406722B1, 0x95B4C074, 0x92C4C014, 0x446B2271, 0x89617000, 0x89819501,",
+          "0x89919521, 0x89219531, 0x44752261, 0x85B57000, 0x95B1C0F1, 0x92C1C011, 0x4482228B, 0x95A18201,",
+          "0x821164E1, 0x608795A1, 0x95A18221, 0x823164E1, 0x64E195A1, 0x892195B5, 0x448E22B1, 0x92C1C031,",
+          "0x89227000, 0x22822A92, 0x2692409A, 0x8922609A, 0x22A22A92, 0x2692409A, 0x221184B1, 0x8479409A,",
+          "0x44A922B2, 0x64E19569, 0x44A62292, 0x70008599, 0x398985D9, 0x95897000, 0x229264E1, 0x859944B2,",
+          "0x398185D1, 0x700095C1, 0x398985D9, 0x95A18591, 0x89227000, 0x22822A92, 0x269240BC, 0x10818495,",
+          "0x94911A11, 0x84B19571, 0x40C12211, 0x95698479, 0x229264E1, 0x859944CB, 0x85D960D0, 0xC0813989,",
+          "0x38191881, 0x95759495, 0x89217000, 0x44DB2291, 0x64E19569, 0x94698599, 0x95897000, 0x85D964E1,",
+          "0x94693989, 0x84D17000, 0x44E11E01, 0xA0F07000, 0x673FC08C, 0x673FC07C, 0x8BE0B022, 0x9BE01610,",
+          "0x228D1267, 0x125744F5, 0x44F5227D, 0x67B260F6, 0x22A08050, 0x224B477F, 0xC3D6477F, 0x410022FB,",
+          "0x443D22CD, 0x8A01D072, 0x427E223D, 0x89F1FC22, 0x2ACB627E, 0x12922A6B, 0x80E067AC, 0x450B2210,",
+          "0xB022B023, 0x9190C010, 0xB07AA370, 0x1E008120, 0x89DE4114, 0x267B6125, 0x263B89CE, 0x411F22EB,",
+          "0x673826FB, 0xB079B07A, 0x4525225D, 0x66A66440, 0x412C1E0E, 0xB370939E, 0xB071B091, 0xB098C03C,",
+          "0xA370673F, 0xA071B091, 0x2ABBA07A, 0xC7F181D0, 0x41411C10, 0x2A8B9D90, 0x80E0AD44, 0x41402220,",
+          "0xBD44268B, 0x8920645E, 0x0410C3F1, 0x0408C078, 0x1A10C003, 0x39304972, 0x16131003, 0x8922CD5E,",
+          "0x455E2282, 0xC0CCB09C, 0x1E00673F, 0x1E084559, 0x64B74159, 0x648F615A, 0x161E6EE9, 0x61706950,",
+          "0x1E08140E, 0xB09C4169, 0x673FC0CC, 0x6EE964B7, 0x1A101A1E, 0xB09C4970, 0x673FC0CC, 0x6EE9648F,",
+          "0x69691A1E, 0xC1F8B82B, 0x22728922, 0x646B4576, 0x100789A0, 0x04873957, 0x457F1E07, 0x8A2E26BB,",
+          "0x048061A3, 0x06361006, 0x39321002, 0x142ECD5E, 0x12056DE4, 0x14611071, 0x498E1E91, 0x6DE5161E,",
+          "0x318E105E, 0x2A0B004E, 0x2A1B2A2B, 0x04C4127C, 0x1E06004B, 0x386E419A, 0x120212E0, 0x1C011071,",
+          "0x240245A1, 0x699D1A11, 0x89B0042E, 0x4907140E, 0x1CE08A20, 0x10E14907, 0x1A108930, 0x16103930,",
+          "0x14311401, 0x92513131, 0x895010E9, 0x89401409, 0x06703940, 0x16191409, 0x41BD22AB, 0x97B91439,",
+          "0x69BE9770, 0x1030CD51, 0x41CB1E00, 0x41CB22AB, 0x6D121A10, 0x16119772, 0x81D069C7, 0x1C10C7F1,",
+          "0x9D9041D0, 0x12328CF4, 0x06743824, 0x9DA71207, 0x9DC79DB7, 0xCDA79DD7, 0x2A5B66BE, 0x22CB1257,",
+          "0x8CF04628, 0x38101231, 0x1E000670, 0x8DA54200, 0x31848DB4, 0x8DC50054, 0x318E8DDE, 0x121000E5,",
+          "0x228BCCB1, 0xCC7145F2, 0x1CE46D1E, 0x161145FA, 0x1CE56D1E, 0x61FF45FB, 0x16111611, 0x120169F2,",
+          "0x9C6166FF, 0x22FB8A1D, 0x8D5C4223, 0x31818D61, 0x10B4001C, 0x04141261, 0xCD33228B, 0x4610CD2E,",
+          "0xCD0ECD13, 0x22006D30, 0x0410421C, 0x461C1C04, 0x1CC06DE0, 0x66FF461C, 0x62232ACB, 0x2A206D30,",
+          "0x26002A10, 0x6E300040, 0x12676EEC, 0x9C208140, 0x9C108130, 0x422C22B8, 0x97708D40, 0x423022C8,",
+          "0x97708140, 0x423422D8, 0x97708130, 0x423822E8, 0x97708D90, 0x424222F8, 0x97708640, 0x97703980,",
+          "0x97708650, 0x97703980, 0x063186A1, 0x12304249, 0x97711810, 0x1E826A47, 0x86904651, 0x42512220,",
+          "0x1292CBC6, 0x6D60265B, 0x6E601610, 0x67B267AC, 0xCB521061, 0xC0001821, 0x90402410, 0x225BB09D,",
+          "0xC08C478B, 0xC010673F, 0x80509190, 0x477F22A0, 0x477F224B, 0x229BD076, 0x603D426C, 0x427222CB,",
+          "0x403D22BD, 0x450722FB, 0x4278226B, 0x467822FB, 0x443D22CD, 0x89F1FC22, 0x427E223D, 0x8A01D072,",
+          "0x222D2A3B, 0x221D443D, 0x939142A5, 0x228BB370, 0x4689CD33, 0x6D30CD13, 0x06303930, 0x42981E10,",
+          "0x429B1E30, 0x42941E20, 0x629B1062, 0x469B220B, 0x629B1062, 0x429B220B, 0xC3D01062, 0x403D1C02,",
+          "0x673FC01C, 0xFC20A370, 0x43C21C02, 0x6C026107, 0xB0937225, 0x9D90C7F0, 0x8900C031, 0x31400670,",
+          "0x91110001, 0x8900C031, 0x31403930, 0x81C00001, 0x42B51E00, 0x2AAB9191, 0x42BD22DD, 0x700026AB,",
+          "0x1A1E8922, 0xB09C4ACD, 0x673FC0CC, 0x9779649A, 0x42CB1E04, 0x6E791A14, 0xB09C1617, 0x81D062BF,",
+          "0x1C10C7F1, 0x9D9042D2, 0x39308930, 0x894842EB, 0xCD531A10, 0x673FC0CC, 0xB09C6495, 0x42DF22A8,",
+          "0x6E399779, 0x6AD81613, 0xCBD61282, 0x852064E1, 0x1E008531, 0x1E0146F5, 0xB82846F5, 0x9C008D90,",
+          "0x266B72D4, 0x9C418641, 0x9C518651, 0xBD427000, 0xC800B829, 0xCB9667B8, 0x42FD2278, 0x26CB1292,",
+          "0x26CB7000, 0xCBA6BD43, 0x43052288, 0x70001292, 0x22008A60, 0xC09C470B, 0x8A70673F, 0x39801001,",
+          "0x39813181, 0x91919110, 0xB097B098, 0x39808A60, 0x432A2210, 0x93918A81, 0xB071B091, 0xB370A370,",
+          "0x673FC01C, 0x22808A60, 0x81204330, 0x43312200, 0x220081C0, 0x63304331, 0x432A2200, 0x673FC08C,",
+          "0x673FC07C, 0x6397603D, 0x98227280, 0xB0411220, 0x603D9030, 0x473E226D, 0xC09CB07A, 0xA07A673F,",
+          "0x80717000, 0x907124C1, 0x805F7100, 0x907128C1, 0x4757220F, 0x434E20CF, 0x24C11201, 0x70009091,",
+          "0x4763229F, 0x4769221F, 0x477F22AF, 0x477F224B, 0x264B6397, 0x1E1280C2, 0x1E224363, 0xB0904793,",
+          "0x477F22A1, 0x907124C1, 0xB0996342, 0xB090A079, 0xCFC2A070, 0xB82A639B, 0x16108BF0, 0x80E09BF0,",
+          "0x476D2210, 0xC011B023, 0x12579191, 0xA37067B2, 0xA071B091, 0x477B223B, 0xC0126383, 0x67B8C810,",
+          "0xC072639F, 0x67B8C820, 0xC022639F, 0x67B8C830, 0xCFA2639F, 0x67B8C840, 0xCF92639B, 0x67B8C850,",
+          "0xCFB2639B, 0x67B8C860, 0xCFE2639B, 0x67B8C870, 0xCFF2639B, 0x67B8C880, 0x67A3639B, 0xB04FB821,",
+          "0x67A36015, 0xB040B820, 0x227B6015, 0x224D43A9, 0xC05047A9, 0x67C69190, 0x70009832, 0x6E028840,",
+          "0x1C01C681, 0x700047AC, 0x6E078840, 0x1C01C681, 0x700047B2, 0x84109420, 0x47B92200, 0x7000B400,",
+          "0x6002B010, 0x6003B010, 0x600DB010, 0x9190C010, 0xB022B023, 0xA370C00B, 0x720FA378, 0x72077217,",
+          "0x81207208, 0x43CF1E00, 0x1E0081C0, 0x730943D2, 0x7000730A, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00006012, 0x60C06012, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x60CA0000,",
+          "0x07070019, 0x00000000, 0x65A1C890, 0x84D161A7, 0x44151E01, 0x89217000, 0x442922B1, 0x44232291,",
+          "0x64159569, 0x94698599, 0x95897000, 0x85D96415, 0x94693989, 0x22917000, 0x95894431, 0x641595A9,",
+          "0x94698599, 0x95697000, 0x641595C9, 0x398985D9, 0x70009469, 0x2A918921, 0x401A2281, 0x601A2691,",
+          "0x2A918921, 0x401A22A1, 0x601A2691, 0x10828575, 0x95721A12, 0x22818921, 0x9569444F, 0x85996415,",
+          "0x95896056, 0x85D96415, 0xC0813989, 0x38191881, 0x84859575, 0x94699482, 0x220184B1, 0x9485405A,",
+          "0x72507000, 0xC0547251, 0x22B18921, 0xC0744068, 0xC01495B4, 0x227192C4, 0x7000446C, 0x95018961,",
+          "0x95218981, 0x95318991, 0x22618921, 0x70004476, 0xC0F185B5, 0xC01195B1, 0x824192C1, 0x448522D1,",
+          "0x95A18201, 0x82116415, 0x641595A1, 0x8221608B, 0x641595A1, 0x95A18231, 0x95B56415, 0x22B18921,",
+          "0xC0514491, 0x700092C1, 0x93908910, 0xC041B370, 0xC01C9191, 0xA37064A5, 0x1E0081C0, 0x700041B1,",
+          "0x44A4226D, 0xC09CB07A, 0xA07A64A5, 0x80717000, 0x907124C1, 0x805F7100, 0x907128C1, 0x44B4220F,",
+          "0x41A920CF, 0x24C11201, 0x70009091, 0x80C2264B, 0x41AB1E12, 0x45AD1E22, 0x22A1B090, 0x24C145AF,",
+          "0x60A89071, 0x120A267B, 0x40C522EB, 0x649E269B, 0x225DB079, 0x649244CA, 0x22FBA24D, 0x228B40D0,",
+          "0xB24D40D0, 0x8900C021, 0x31400670, 0x91110001, 0x8900C021, 0x31403930, 0x91910001, 0x939078E0,",
+          "0x22FBB370, 0x60F540E2, 0x26DB26CB, 0x44F5229D, 0x22AD2ADB, 0x2ACB44F5, 0x878087CE, 0x1E00180E,",
+          "0x1A1040F4, 0x4DB31E50, 0x68F28781, 0x645F1A1E, 0x64A5C03C, 0x64A5C01C, 0xB0F0A370, 0xB098B097,",
+          "0x22FBB82B, 0x10B34124, 0x2A030673, 0x12328CF9, 0x06793829, 0x120E1090, 0x00393139, 0x8921C038,",
+          "0x45142281, 0x12096438, 0x61196444, 0x12091093, 0x10396444, 0x1A106438, 0xCDA34920, 0x16136D39,",
+          "0x691C6419, 0xC0FCB09F, 0x616264A5, 0x457122DB, 0xC3F18920, 0x415D0410, 0x0408C078, 0x39301A10,",
+          "0xCD571003, 0x1A1E8789, 0x16176E79, 0x10306930, 0x22818921, 0xCD574549, 0x16176D79, 0x64A5C0FC,",
+          "0x45B522DF, 0x45461E00, 0x41461E08, 0x615D6444, 0x693A6438, 0x1A17615D, 0x41551E08, 0x1A176D79,",
+          "0x64A5C0FC, 0x45B522DF, 0x1A106444, 0x6D79495D, 0xC0FC1A17, 0x22DF64A5, 0x643845B5, 0x8D576955,",
+          "0x2207260B, 0x2A0B4562, 0x22728922, 0x646C4566, 0x456A22CB, 0x497B1A1E, 0x64A5C0FC, 0x45B522DF,",
+          "0x64198789, 0x8A396166, 0x64A5C0FC, 0x8A396419, 0xC0FC3989, 0x641964A5, 0x89216171, 0x458722A1,",
+          "0x85588547, 0x39879D57, 0x9D789D67, 0x9D883988, 0x8527618F, 0x9D878538, 0x9D773987, 0x39889D68,",
+          "0x89309D58, 0x1E003930, 0xCD524199, 0x6D291A10, 0x1612643E, 0x86F16995, 0x41A00631, 0x18101230,",
+          "0x699E8781, 0x942061B9, 0x22008410, 0xB40045A2, 0xA0107000, 0xA0106001, 0xA0106004, 0xA0106005,",
+          "0xA0106006, 0xA0106007, 0xA0106008, 0xA0106009, 0xA010600A, 0xA010600B, 0xC010600C, 0xB0239190,",
+          "0xC00BB022, 0xA378A370, 0x7217720F, 0x72087207, 0x1E008120, 0x81C041C6, 0x41C91E00, 0x730A7309,",
+          "0x00007000"
+        ]
+      },
+      {
+        "role": "mce_image",
+        "variable": "LRF_MCE_binary_genfsk",
+        "header": "rf_patches/lrf_mce_binary_genfsk.h",
+        "data": "lrf_mce_binary_genfsk_cc23x0r5.c",
+        "offset": "4",
+        "addr": "0x40094000",
+        "code": [
+          "/*",
+          "* Copyright (c) 2018-2025, Texas Instruments Incorporated",
+          "* All rights reserved.",
+          "*",
+          "* Redistribution and use in source and binary forms, with or without",
+          "* modification, are permitted provided that the following conditions",
+          "* are met:",
+          "*",
+          "* *  Redistributions of source code must retain the above copyright",
+          "*    notice, this list of conditions and the following disclaimer.",
+          "*",
+          "* *  Redistributions in binary form must reproduce the above copyright",
+          "*    notice, this list of conditions and the following disclaimer in the",
+          "*    documentation and/or other materials provided with the distribution.",
+          "*",
+          "* *  Neither the name of Texas Instruments Incorporated nor the names of",
+          "*    its contributors may be used to endorse or promote products derived",
+          "*    from this software without specific prior written permission.",
+          "*",
+          "* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"",
+          "* AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,",
+          "* THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR",
+          "* PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR",
+          "* CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,",
+          "* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,",
+          "* PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;",
+          "* OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,",
+          "* WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR",
+          "* OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,",
+          "* EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.",
+          "*/",
+          "/*",
+          "*  ======== lrf_mce_binary_genfsk.c ========",
+          "*/",
+          "0x000001EE, 0x7226604F, 0x7379722A, 0x72047279, 0x67687205, 0xB025C030, 0xFFC09000, 0xB0049020,",
+          "0x73077306, 0x7000A004, 0x7312720E, 0x7313720F, 0x73147210, 0xA4D5A3AE, 0x03FF7000, 0x300517F7,",
+          "0x8080FF00, 0x17D020EE, 0x17E017C0, 0x32211300, 0x71625043, 0x31221003, 0x72615340, 0x00100001,",
+          "0x10000100, 0x00200002, 0x20000200, 0x00400004, 0x40000400, 0x00800008, 0x80000800, 0x00030001,",
+          "0x00180020, 0x000A0020, 0x00110029, 0x00180029, 0x00030032, 0x00110032, 0x000A003B, 0x0000003B,",
+          "0x721B0000, 0x64016412, 0xB0E0B1B2, 0xA0E07100, 0x721BB120, 0x10208172, 0x31323942, 0x002006F0,",
+          "0x11011630, 0x6C011401, 0x60826082, 0x63306146, 0x60826082, 0x60826082, 0x60826082, 0x62C860E3,",
+          "0x60826082, 0x60826082, 0x60826082, 0x60826082, 0x60826082, 0x60826082, 0x64121212, 0x81B16401,",
+          "0x91B20012, 0x6053B080, 0x7279607A, 0x818181A0, 0x89848972, 0x408C22D1, 0x89A48992, 0x409222F1,",
+          "0x40922202, 0x081013F1, 0x84D09530, 0x0401C1F1, 0xC0F31611, 0xC200C0F5, 0x40B21C01, 0x1C10C100,",
+          "0x4CAA40A8, 0x18031013, 0x1A131830, 0x39121A10, 0x60B268A5, 0x60B213F3, 0x101513F3, 0x1850C100,",
+          "0x1A101A15, 0x68B03914, 0x7100B0EE, 0xA0EEB12E, 0xB52067B5, 0xB023B003, 0xB022B002, 0xB0F07231,",
+          "0x7100B130, 0x8180B130, 0x39803180, 0x71009310, 0x8180B130, 0x44C522E0, 0x1C0313F0, 0x931340D1,",
+          "0x71009532, 0x9315B130, 0x70009534, 0xC030A0F1, 0xC0209790, 0xB12197B0, 0x7100B0E1, 0xA0E1B121,",
+          "0xA0037279, 0xA002722A, 0x72797000, 0x73137312, 0x67D5C030, 0xC200B021, 0xB2A09200, 0x9210C000,",
+          "0xC247C2C6, 0xC009C008, 0xC00BC00A, 0xC00DC00C, 0xC10E7A1F, 0x652A6483, 0x10ACC009, 0x10F010BD,",
+          "0x1E003980, 0x82304110, 0x41062210, 0x610981E0, 0x061010F0, 0x6517391F, 0x65406530, 0x1CE91619,",
+          "0x60FA4501, 0x65406530, 0x1CE91619, 0x64D44510, 0x1081607A, 0x6F121471, 0x411D2200, 0x10233982,",
+          "0x311A0613, 0x1023003A, 0x06133913, 0x003B311B, 0x39481028, 0x700006F8, 0x651781E0, 0x1CE91619,",
+          "0x7000452A, 0x14921062, 0x10C16F23, 0x41380431, 0x6139C010, 0x3110C000, 0x043110D1, 0x1610413F,",
+          "0x7000613F, 0x7100C011, 0x93119530, 0x7000B130, 0x73137312, 0x67D5C040, 0xC200B021, 0xB2A09200,",
+          "0x9210C100, 0x71006483, 0xB0F0B130, 0xB523A520, 0xB0E3B123, 0xA0E37100, 0x607A64D4, 0x9211C201,",
+          "0xB025B005, 0xB024B004, 0xB022B002, 0x838384C2, 0x84609382, 0x0420C3F2, 0xC1F484D3, 0xC1F20443,",
+          "0x31621832, 0x31511021, 0x00200012, 0x10309460, 0x39301610, 0x417B2210, 0x31501220, 0x12021003,",
+          "0x22731204, 0x8970418A, 0x880297F0, 0x89901A82, 0x880497F0, 0x618C1A84, 0x41972263, 0x97F08980,",
+          "0x1A808800, 0x89A01402, 0x880097F0, 0x14041A80, 0x898061A5, 0x3181CFF1, 0x97F00410, 0x1A428802,",
+          "0xCFF189A0, 0x04103181, 0x880497F0, 0x31521A44, 0x39633154, 0x16130633, 0x38343832, 0x39823182,",
+          "0x00423184, 0x897095F2, 0x898094E0, 0x899094F0, 0x89A09500, 0x725D9510, 0x93E08680, 0x904079B0,",
+          "0x79C09060, 0x90709050, 0xA0E5B125, 0xC00BC00C, 0x93E08680, 0x720E7279, 0x7210720F, 0xB0F1B131,",
+          "0xB0817100, 0xA05CA0F1, 0xB021B07C, 0xB098B07A, 0xA528A051, 0xC180A527, 0x398184A1, 0x16113961,",
+          "0x69DF3010, 0x8690B260, 0x668693E0, 0xB125B0E5, 0xB1217279, 0xA794B794, 0x97907A00, 0xC070C068,",
+          "0xC0EE97B0, 0x7100C01F, 0x80A0B790, 0x47A42250, 0xA103A100, 0x80C9A0E5, 0x460C2209, 0x460C2239,",
+          "0xB100A790, 0xB0E5B103, 0x22F184B1, 0xB08441F1, 0x80C0B143, 0x46062230, 0x61F1B096, 0x7100A0E2,",
+          "0x97B0C020, 0x7100B121, 0x97BEB082, 0x88F1B8A1, 0x3D813181, 0x220985F0, 0x3D80461D, 0x3180621F,",
+          "0x83A23D80, 0x422322C2, 0x18013910, 0x220995D1, 0xB8AA422C, 0x88F188D0, 0x6230A1B2, 0x88D0B8AB,",
+          "0xB1B288F1, 0x1C811801, 0x14184E3B, 0x623C4A39, 0x423C1C01, 0xB5274E3B, 0xB528623C, 0xB121B071,",
+          "0xB0517100, 0xB12197BF, 0xB05C7100, 0xB05BB07C, 0x13F0B07B, 0xA0E197B0, 0x22C084A0, 0xC0004672,",
+          "0x81719370, 0x42532281, 0xB0F5C1D0, 0xB0F6B135, 0xB7E0B136, 0xB7947100, 0x9791C281, 0x80B09370,",
+          "0x46652250, 0x67D5C050, 0x6A63C800, 0x821061C6, 0x9211C0F1, 0x84D281E3, 0x0421C1F1, 0x1821C102,",
+          "0x92114A71, 0x921081E3, 0x22E084B0, 0x82504278, 0x41C62220, 0xB2A0B261, 0xB099B083, 0x31608910,",
+          "0x91C03D80, 0x88D0B8A7, 0xA0F592C0, 0x7000A0F6, 0xB121B126, 0xB143B140, 0xB122B125, 0x720F720E,",
+          "0xB1007210, 0xB0E1B103, 0x22F084B0, 0xCAA042AB, 0xCAA13180, 0x84B30001, 0x39833183, 0x31803980,",
+          "0xF0710030, 0x84B30410, 0x06F33983, 0x1834C1F4, 0x00403134, 0x0010C031, 0x84A2B096, 0x42AF22D2,",
+          "0x7000B0E2, 0x81B0B8A7, 0x392488D4, 0x00043184, 0xC06091B4, 0x722667D5, 0x72797379, 0xA0056768,",
+          "0xA002B025, 0xA004B022, 0x7204B024, 0x72057306, 0x607A7307, 0x67D5C070, 0x22308270, 0xB0E546D2,",
+          "0xB1257100, 0x62C8A0E5, 0x9200C100, 0x655CB3AE, 0xC000A05C, 0xB05D9200, 0xA0E1B07D, 0xB0F4B134,",
+          "0x9790C070, 0x97B0C070, 0x7100B134, 0x7100B134, 0xB134A0F4, 0xC1071206, 0xC00D7A38, 0x31131063,",
+          "0x676D1483, 0x1C671616, 0xC02F46EC, 0x7A397A28, 0xB05D120E, 0x1206B07D, 0x679C1060, 0x31131013,",
+          "0x677A1493, 0x31131063, 0x676D1483, 0x1C671616, 0x0A1E46FA, 0x430D1E1E, 0x7A397A28, 0x7A38630F,",
+          "0x162F7A29, 0x1E008190, 0x393042F9, 0x1CF01620, 0x4EF94318, 0x26D0C000, 0x90507204, 0x10601206,",
+          "0x1013679C, 0x14933113, 0x1616677A, 0x471D1C67, 0x72046794, 0x73067205, 0xA0047307, 0xC7C0A002,",
+          "0x607A9020, 0x22308270, 0xB0E54738, 0xB1257100, 0x6330A0E5, 0x9200C100, 0xC080B3AE, 0x655C67D5,",
+          "0x93E08690, 0x220080A0, 0x81944453, 0x43401E04, 0xB0E697B4, 0x87C1B126, 0x161187B0, 0x87B11810,",
+          "0x1AF01AF1, 0x87B14F57, 0x4F591690, 0x4F5C1E00, 0x97B16365, 0x16717100, 0xB12697B1, 0xA260A261,",
+          "0xB0877100, 0x1401C0A0, 0xB12697B1, 0xB1267100, 0x62B0A0E6, 0xC0218520, 0x95200410, 0xB1217000,",
+          "0x7100B0E1, 0xA0E1B121, 0x88328821, 0x6E316E31, 0x6E321613, 0x70006E32, 0x6D316D31, 0x31841014,",
+          "0x39813984, 0x6D321613, 0x10256D32, 0x39823185, 0x14543182, 0x14219664, 0xB6309671, 0x4B921EFD,",
+          "0x39208650, 0x91D00610, 0x7000161D, 0xB630C0F0, 0x86510A11, 0x91D10611, 0x70006B95, 0x06311001,",
+          "0x39203121, 0x12F10010, 0x70001801, 0xB890B125, 0x88C488B3, 0x39808250, 0x43B41E00, 0x31331630,",
+          "0x31343C03, 0x95833C04, 0xB0619594, 0xB26061E6, 0x8491B0E1, 0x31413981, 0x31111010, 0x1E001410,",
+          "0x97B043C3, 0xB790B121, 0xB2617100, 0xB1217279, 0x31818491, 0x10103971, 0x14103111, 0x43D31E00,",
+          "0xB79097B0, 0x72797100, 0xA0E1B121, 0x98607000, 0x22008850, 0xB84047D6, 0x00007000"
+        ]
+      },
+      {
+        "role": "rfe_image",
+        "variable": "LRF_RFE_binary_genfsk",
+        "header": "rf_patches/lrf_rfe_binary_genfsk.h",
+        "data": "lrf_rfe_binary_genfsk_cc23x0r5.c",
+        "offset": "4",
+        "addr": "0x40096000",
+        "code": [
+          "/*",
+          "* Copyright (c) 2018-2025, Texas Instruments Incorporated",
+          "* All rights reserved.",
+          "*",
+          "* Redistribution and use in source and binary forms, with or without",
+          "* modification, are permitted provided that the following conditions",
+          "* are met:",
+          "*",
+          "* *  Redistributions of source code must retain the above copyright",
+          "*    notice, this list of conditions and the following disclaimer.",
+          "*",
+          "* *  Redistributions in binary form must reproduce the above copyright",
+          "*    notice, this list of conditions and the following disclaimer in the",
+          "*    documentation and/or other materials provided with the distribution.",
+          "*",
+          "* *  Neither the name of Texas Instruments Incorporated nor the names of",
+          "*    its contributors may be used to endorse or promote products derived",
+          "*    from this software without specific prior written permission.",
+          "*",
+          "* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"",
+          "* AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,",
+          "* THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR",
+          "* PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR",
+          "* CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,",
+          "* EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,",
+          "* PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;",
+          "* OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,",
+          "* WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR",
+          "* OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,",
+          "* EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.",
+          "*/",
+          "/*",
+          "*  ======== lrf_rfe_binary_genfsk.c ========",
+          "*/",
+          "0x00000376, 0x00006011, 0x08000080, 0x08300810, 0x08F00870, 0x09F109F0, 0x09F709F3, 0x07FF09FF,",
+          "0x03FF05FF, 0x721501FF, 0xB1526578, 0x7100B060, 0x81217215, 0xA060B080, 0x06F11012, 0x31323982,",
+          "0x16321412, 0x14211101, 0x602B6C01, 0x602C602B, 0x60376033, 0x602B6043, 0x6185602B, 0x1E006449,",
+          "0x644C4432, 0x6185644F, 0x6452618F, 0x64556461, 0xCFF06185, 0x64586593, 0x6593CFE0, 0x22008040,",
+          "0x645B4443, 0x6593CFD0, 0x64456185, 0xCFC06181, 0x645E6593, 0xB0107000, 0x70006024, 0x6027B010,",
+          "0xB0107000, 0x7000602A, 0x602DB010, 0xB0107000, 0x70006030, 0x6033B010, 0xB0107000, 0x70006036,",
+          "0x6039B010, 0xA15C7000, 0x72167218, 0x827DA040, 0x398D318D, 0xC0F18260, 0x10090410, 0x394A826A,",
+          "0x8260041A, 0x04103980, 0x10AB100E, 0x10C210BC, 0x7279656F, 0x6593CFB0, 0xC7F0B183, 0xA0649870,",
+          "0x22008040, 0x81904564, 0x44852200, 0xB023607D, 0x651AB003, 0xB060B063, 0xB084B064, 0x64FDB023,",
+          "0x22E08260, 0x65054492, 0x80417100, 0x45642201, 0x8190B084, 0x44A32210, 0x40922231, 0x6520B083,",
+          "0x22E08260, 0x64C84492, 0xB0846092, 0x318F887F, 0xDFA03D8F, 0x659397FF, 0x81217100, 0x41641A11,",
+          "0x8190B084, 0x40BD2210, 0x8261B083, 0x44B822C1, 0x65526520, 0x22D18261, 0x64C844AA, 0x887160AA,",
+          "0x31818882, 0x31823D81, 0xEF903D82, 0x980297F1, 0x60616593, 0x97408860, 0x87978753, 0x18D3A790,",
+          "0x0BF34CD7, 0x1CE31613, 0x974348FC, 0x143B8763, 0x1CBA60E8, 0x1E2344E3, 0x1CE348E3, 0xB7904CE3,",
+          "0x40E32207, 0x1A1BA790, 0x1CE360EE, 0x974348FC, 0x183B8763, 0x4CF81CAB, 0x48FA1C9B, 0x40FC1CBC,",
+          "0x826010B2, 0x40F522D0, 0x22108190, 0x656F44FC, 0x60FC64FD, 0x60EC10AB, 0x60EC109B, 0x82807000,",
+          "0xB08306F0, 0x68FF7100, 0xB18010BC, 0x88627000, 0x87529742, 0x18128891, 0x18128221, 0x31818291,",
+          "0x1C123D81, 0xB1624912, 0x1421C7F1, 0xC8124D16, 0x98829872, 0x7000B161, 0xC0061208, 0x9870C7F0,",
+          "0x70009880, 0x88608891, 0x87509740, 0x82211810, 0x14061810, 0x82928161, 0x3D823182, 0x49331C20,",
+          "0x45362221, 0xCF80B162, 0x22216593, 0xA1624136, 0x39418281, 0x0401C0F0, 0x41441E01, 0xC0101618,",
+          "0x1C083010, 0x10604551, 0x10063C10, 0x1461C7F1, 0xC8164D48, 0x88819876, 0x3D813181, 0x494F1C16,",
+          "0xC0069886, 0x70001208, 0x31818871, 0x82903D81, 0x18013980, 0x49631CF1, 0x81501401, 0x456322C0,",
+          "0xEF70B15C, 0x980F97F1, 0x70006593, 0xC7F0A183, 0xA0039870, 0x81427000, 0x6185656F, 0x7100B060,",
+          "0xC0106185, 0x6F031420, 0x10209843, 0x14023112, 0x70009892, 0x73097308, 0x72077206, 0x721C7218,",
+          "0x9870C7F0, 0x65787000, 0xB1E0B150, 0x6578618D, 0xB1E0B150, 0x1E508120, 0xB0804414, 0xB1536445,",
+          "0x65786014, 0xB1E0B151, 0x97E06014, 0x220087D0, 0xB7C04598, 0x00007000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x6011A010, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,",
+          "0x00000000, 0x00000000, 0x00000000, 0xA0106487, 0x6512604B, 0x604EA010, 0xA01064FE, 0x646D6051,",
+          "0x6054A010, 0xA010646F, 0x65366057, 0x605AA010, 0xA0106564, 0x6679605D, 0x6060A010, 0x951878E8,",
+          "0x40431E08, 0xB682B681, 0xA327A682, 0x7000B2D8, 0xB811B2C0, 0xB360B2D0, 0xC470B350, 0xB83F684C,",
+          "0xB83EB83D, 0xB833B839, 0xA822B832, 0xB318B319, 0x6857C660, 0xB325B326, 0x782DB327, 0x405F224D,",
+          "0xB343B685, 0x6861C0F0, 0xC130A343, 0xA8236864, 0x7820B824, 0x446B2260, 0x669BB39F, 0x643C7000,",
+          "0xA8246046, 0xA39FB823, 0xA319B822, 0xA327A318, 0xA326A325, 0xA83FA839, 0xA83EA83D, 0xA832A833,",
+          "0xA811A2C0, 0xA2D8A2D0, 0xA350A360, 0x66D366B7, 0x78F17000, 0xB6819511, 0xA681B682, 0x22F382B3,",
+          "0x2AF34091, 0x79A26093, 0x82E0650C, 0x0410C1F1, 0x92E00030, 0xC3C0B2D8, 0x7A3B689A, 0x24B01200,",
+          "0x80709090, 0x907024B0, 0x87319090, 0x44AF20B1, 0xB810B2F0, 0x22507820, 0x64B144AC, 0xC00064C6,",
+          "0x26FB7000, 0xB06060AD, 0x7100B064, 0x22408040, 0x220044C0, 0xB08040B1, 0x1E118121, 0x1E5140BF,",
+          "0x700044B1, 0xB084A064, 0x22008190, 0x700040B1, 0x1E118121, 0x1E5140FA, 0xB83F40FA, 0xB834B83E,",
+          "0x8731B835, 0x44AF20B1, 0xC0B0B2F1, 0x20B18731, 0x68D444FB, 0x22607820, 0xB39F44DC, 0x22507820,",
+          "0xB06044F0, 0x7100B064, 0x20B18731, 0xA06444FB, 0x8190B084, 0x44F02210, 0x1E118121, 0x1E5140FA,",
+          "0x60E040FA, 0x224D782D, 0xB68540F4, 0x8731C050, 0x44FB20B1, 0x669668F5, 0xA2F17000, 0x700026FB,",
+          "0xA39FA2F1, 0xC2F066B7, 0xA2F06902, 0xA2D8A810, 0xA83EA83F, 0xA835A834, 0x79B266D3, 0x82D0DFF1,",
+          "0x00200410, 0x700092D0, 0x452C22FB, 0x1E118121, 0x1E514127, 0xB0604127, 0x7100B064, 0x20B18051,",
+          "0x8040452D, 0x41282240, 0xB084A064, 0x22018191, 0x70004519, 0x41192200, 0x6112B080, 0xA2F12AFB,",
+          "0x24B01200, 0x80709090, 0x907028B0, 0x7000B1E2, 0x96B086A0, 0x31803980, 0x3141C081, 0x26010001,",
+          "0xC80096A1, 0x04018661, 0xA2A09661, 0x22F08680, 0x70004148, 0x8681C400, 0x96810401, 0x93C07940,",
+          "0x93B07920, 0xB3E0B3F6, 0xB3D0B3C0, 0x69557970, 0x69577980, 0xA821A820, 0xB830B68F, 0x695D7990,",
+          "0x93B07930, 0x26007950, 0x700093C0, 0x844A813E, 0xCF0910AC, 0x089E049E, 0x944A00EA, 0x4571227A,",
+          "0x260086B0, 0xB83C96A0, 0xB680B838, 0xC8008661, 0x78300401, 0x26010001, 0xB0679661, 0xB079B087,",
+          "0xB060B099, 0x7850728C, 0xC02098D0, 0xA6A06984, 0x4217225E, 0x3180C400, 0xB6A396B0, 0x8130C0FF,",
+          "0x41912280, 0x71007000, 0x22708040, 0xB08742E7, 0x87208712, 0x100A3940, 0x040F8720, 0x1A8D10AD,",
+          "0x00FD314D, 0x02BD314D, 0xC00D96AD, 0x96BD318D, 0xA447A660, 0xB660A446, 0xC3C01025, 0x10AD1405,",
+          "0x314D168D, 0x314D00FD, 0xC7F802BD, 0x10233188, 0x18037840, 0x728F98E3, 0x80407100, 0x42E72270,",
+          "0x8713B087, 0x96B896AD, 0xB660A660, 0xC3C01036, 0xC0091406, 0x18681028, 0x260949CC, 0x18581038,",
+          "0x261949D0, 0x10ADC3C8, 0x00FD314D, 0x023D314D, 0x94608900, 0x7850728C, 0x710098D0, 0x22708040,",
+          "0xB08742E7, 0x871496AD, 0x14871047, 0xA445A660, 0x1048B662, 0x49EB1858, 0x10482619, 0x49EF1868,",
+          "0x10382609, 0x49F31878, 0x16392629, 0x14901100, 0x61FF6C00, 0x620161FF, 0x61FF6205, 0x620862E2,",
+          "0xB66062E2, 0x10396218, 0x39191449, 0x1049620B, 0x620B1669, 0x1A691039, 0x7840620B, 0x98E91809,",
+          "0x1000728F, 0xB6601000, 0x6A13C0C0, 0x94608900, 0xB6626218, 0x224E79E1, 0x7870422C, 0x788098C0,",
+          "0x710098D0, 0x22708040, 0xB08742E7, 0x98E086F0, 0x98F08700, 0x1E0088B0, 0x89014628, 0x78927296,",
+          "0x94A46689, 0x668B78B2, 0x872094B4, 0x96A03140, 0x26F0C410, 0x04028682, 0x96822642, 0x8662C810,",
+          "0x78600402, 0x26320002, 0x78D29662, 0x22F4668B, 0x3114464D, 0x424B22F3, 0x94742604, 0x7347624E,",
+          "0x668978A2, 0x22F678A6, 0x26C44254, 0x6692C1C5, 0x668B78C2, 0x6692C1D5, 0x1014C1E5, 0xA0676692,",
+          "0x7100944C, 0x223D782D, 0x227D4666, 0xA3F64666, 0xA663A079, 0x22908050, 0xB2A042E7, 0x61917000,",
+          "0xB661A2A0, 0x06F286D2, 0x46701EB2, 0xA6617000, 0x79E17000, 0xA660622C, 0x782DA2A0, 0x4688223D,",
+          "0xB820B821, 0xA6807283, 0xA39FA68F, 0xA3E0A3F6, 0xA3D0A3C0, 0x31127000, 0x98E13912, 0xC06098F2,",
+          "0x89236A8E, 0x70008934, 0x26A526C5, 0x70006E54, 0x782DC006, 0x429B220D, 0x84A42606, 0x79C084B3,",
+          "0x94A079D1, 0x782D94B1, 0x42A6221D, 0x62A7B665, 0x222DB664, 0xB68342AA, 0x42AD2206, 0xC1C5B687,",
+          "0x26A526C5, 0x10346E54, 0x26C5C1D5, 0x6E5426A5, 0xA6857000, 0xA687A683, 0xC7018660, 0x1E000410,",
+          "0x84A442D2, 0x79C084B3, 0x94A079D1, 0x866094B1, 0x2A402A50, 0xC1C59660, 0x26A526C5, 0x10346E54,",
+          "0x26C5C1D5, 0x6E5426A5, 0xB6817000, 0x7251A682, 0xA682B682, 0xB07CA687, 0x8051B09C, 0x42DB22C1,",
+          "0xA05CA07C, 0x7000A681, 0x22008040, 0x710046E7, 0xA6A062E2, 0xA6A3A6A1, 0x00007000"
+        ]
+      }
+    ],
+    "header_file": [
+      {
+        "type": "common",
+        "name": "ti/drivers/rcl/LRF.h"
+      },
+      {
+        "type": "common",
+        "name": "ti/drivers/rcl/commands/generic.h"
+      },
+      {
+        "type": "device_family",
+        "name": "inc/hw_fcfg.h"
+      }
+    ],
+    "rcl_structs": {
+      "LRF_swConfig": {
+        "attr": {
+          "info": null,
+          "type": "LRF_SwConfig"
+        },
+        "rxIntFrequency": "1000000",
+        "rxFrequencyOffset": "0",
+        "txFrequencyOffset": "1000000",
+        "modFrequencyDeviation": "62500",
+        "txShape": "0",
+        "bwIndex": "0",
+        "bwIndexDither": "0"
+      },
+      "LRF_txPowerTable": {
+        "attr": {
+          "info": "pa_table",
+          "type": "LRF_TxPowerTable"
+        },
+        "numEntries": {
+          "name": "numEntries",
+          "script": {
+            "role": "update",
+            "#text": "getRclStructFieldArraySize(\"LRF_txPowerTable.powerTable\")"
+          }
+        },
+        "powerTable": "pa_table"
+      },
+      "LRF_config": {
+        "attr": {
+          "info": null,
+          "type": "LRF_Config"
+        },
+        "rfeImage": "rfe_image",
+        "pbeImage": "pbe_image",
+        "mceImage": "mce_image",
+        "regConfigList": "cfg_segment_list"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Attach to CC1354 (Solo Simboli)",
+            "request": "launch",
+            "type": "ccs-debug",
+            "targetConfig": "/mnt/hdd/ot-ti/flash_tool/user_files/configs/cc1354p10.ccxml",
+            "program": "${workspaceFolder}/build/bin/ot-cli-ftd.out",
+            "flashSettings": {
+                "enableFlashProgramming": false
+            },
+            "programLoadSettings": {
+                "loadProgram": false
+            },
+            "symbolLoadSettings": {
+                "loadSymbols": true
+            }
+        },
+        {
+            "name": "ConnectedTargets.ccxml",
+            "type": "ccs-debug",
+            "request": "launch",
+            "targetConfig": "${targetConfigFolder}/ConnectedTargets.ccxml"
+        }
+    ]
+}
